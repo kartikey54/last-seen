@@ -1,10 +1,7 @@
 IntelliJ IDEA 2026.3.2, build IU-263.9005.84
 Formatter: 18 of 18 Kotlin files need no changes
-Inspections: 25 findings left
+Inspections: 22 findings left
 
-site/style.css:123  CssUnresolvedCustomProperty  Cannot resolve --left custom property
-site/style.css:156  CssUnresolvedCustomProperty  Cannot resolve --fill custom property
-site/style.css:165  CssUnresolvedCustomProperty  Cannot resolve --left custom property
 site/style.css:123  CssUnresolvedCustomProperty  Cannot resolve --left custom property
 site/style.css:156  CssUnresolvedCustomProperty  Cannot resolve --fill custom property
 site/style.css:165  CssUnresolvedCustomProperty  Cannot resolve --left custom property

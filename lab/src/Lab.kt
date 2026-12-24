@@ -33,7 +33,7 @@ fun main() {
         val spare = days.map { it.spareHours }.sorted()
         println(
             "| $label | ${rate.toInt()} | ${given[100]} (${given[10]} to ${given[190]}) | " +
-                "${"%.1f".format(spare[100])} | ${asked[100]} (${asked[10]} to ${asked[190]}) |",
+                    "${"%.1f".format(spare[100])} | ${asked[100]} (${asked[10]} to ${asked[190]}) |",
         )
     }
     println()
