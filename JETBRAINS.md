@@ -26,4 +26,4 @@ Last Seen is written in Kotlin and built, tested, formatted and inspected with I
 
 ## What is left
 
-`docs/idea-inspections.txt` has the current list. No finding is about the Kotlin logic. What remains is CSS values and classes that Kotlin sets while the game runs, the compiled script that only exists after a build, Playwright calls in a folder where Playwright is not installed, and one grammar suggestion.
+`docs/idea-inspections.txt` has the current list. No finding is about the Kotlin logic. What remains is CSS values and classes that Kotlin sets while the game runs, the compiled script that only exists after a build, Playwright calls in a folder where Playwright is not installed, eight similar lines in two duel tests, and grammar suggestions on prose.

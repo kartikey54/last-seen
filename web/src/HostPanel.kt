@@ -26,12 +26,14 @@ class HostPanel(private val booth: Booth, private val changed: () -> Unit) {
     }
 
     fun open() {
+        if (booth.code.isNotEmpty() && window.prompt("Host code") != booth.code) return
         isOpen = true
         byId("host-event").value = booth.event
         byId("host-prizes-on").checked = booth.prizesOn
         byId("host-prizes").value = booth.prizesLeft.toString()
         byId("host-hours").value = if (booth.hoursLeft > 0) oneDecimal(booth.hoursLeft) else "6"
         byId("host-link").value = booth.link
+        byId("host-code").value = booth.code
         byId("host-sound").checked = booth.sound
         byId("host-calm").checked = booth.calm
         byId("host").hidden = false
@@ -52,6 +54,7 @@ class HostPanel(private val booth: Booth, private val changed: () -> Unit) {
         val hours = byId("host-hours").value.toDoubleOrNull()?.coerceIn(0.1, 24.0)
         if (hours != null && oneDecimal(hours) != oneDecimal(booth.hoursLeft)) booth.closeIn(hours)
         booth.link = byId("host-link").value.trim()
+        booth.code = byId("host-code").value.trim()
         booth.sound = byId("host-sound").checked
         booth.calm = byId("host-calm").checked
         booth.save()

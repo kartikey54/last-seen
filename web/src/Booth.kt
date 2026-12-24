@@ -13,6 +13,9 @@ class Booth {
     var link = ""
     var sound = true
     var calm = false
+
+    /** Optional. Keeps visitors out of the host panel; it is a latch, not security. */
+    var code = ""
     var board = Board()
         private set
     var storageWorks = true
@@ -58,11 +61,12 @@ class Booth {
         link = s[4]
         sound = s[5] == "1"
         calm = s[6] == "1"
+        code = s.getOrElse(7) { "" }
     }
 
     fun save() {
         fun flag(b: Boolean) = if (b) "1" else "0"
-        val settings = listOf(event, flag(prizesOn), "$prizesLeft", "$closesAt", link, flag(sound), flag(calm))
+        val settings = listOf(event, flag(prizesOn), "$prizesLeft", "$closesAt", link, flag(sound), flag(calm), code)
         storageWorks = try {
             localStorage.setItem(SETTINGS, settings.joinToString("\n") { it.replace("\n", " ") })
             localStorage.setItem(SCORES, board.encode())

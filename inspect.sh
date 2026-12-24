@@ -10,20 +10,24 @@ rm -rf "$OUT" && mkdir -p build docs
 [ -d build/engine ] || ./build.sh test
 
 "$IDEA/MacOS/idea" format -s "$PWD/.idea/codeStyles/Project.xml" -r -m "*.kt" -dry engine lab web >build/format.log 2>&1 || true
-"$IDEA/MacOS/idea" inspect "$PWD" "$PWD/.idea/inspectionProfiles/Project_Default.xml" "$OUT" -v0 -format json >build/inspect.log 2>&1
-[ -n "$(ls -A "$OUT" 2>/dev/null)" ] || { tail -3 build/inspect.log; exit 1; }
+# From a cold start IDEA can open the project before it has loaded its list of JDKs, so allow a second try.
+for _ in 1 2; do
+  "$IDEA/MacOS/idea" inspect "$PWD" "$PWD/.idea/inspectionProfiles/Project_Default.xml" "$OUT" -v0 -format json >build/inspect.log 2>&1 || true
+  [ -d "$OUT" ] && break
+done
+[ -d "$OUT" ] || { tail -3 build/inspect.log; exit 1; }
 
-node - "$OUT" >docs/idea-inspections.txt <<'JS'
+node - "$OUT" >build/inspections.txt <<'JS'
 const fs = require("node:fs"), path = require("node:path");
 const dir = process.argv[2];
 const strip = (s) => (s ?? "").replace(/<[^>]*>/g, "");
 let total = 0;
 const lines = [];
-for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json") && !f.startsWith(".")).sort()) {
+for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json") && !f.startsWith(".") && !f.includes("_aggregate")).sort()) {
   for (const p of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).problems ?? []) {
-    if (p.file.endsWith("docs/idea-inspections.txt")) continue; // its own last report
+    if (p.file?.endsWith("docs/idea-inspections.txt")) continue; // its own last report
     total++;
-    lines.push(`${p.file.split("$PROJECT_DIR$/").pop()}:${p.line}  ${path.basename(f, ".json")}  ${strip(p.description)}`);
+    lines.push(`${p.file ? p.file.split("$PROJECT_DIR$/").pop() + ":" + p.line : "(project)"}  ${path.basename(f, ".json")}  ${strip(p.description)}`);
   }
 }
 const app = fs.readFileSync("build/format.log", "utf8");
@@ -32,4 +36,5 @@ console.log(`Formatter: ${app.match(/(\d+) file\(s\) are well formed/)?.[1]} of 
 console.log(`Inspections: ${total} findings left\n`);
 console.log(lines.join("\n"));
 JS
+mv build/inspections.txt docs/idea-inspections.txt
 cat docs/idea-inspections.txt

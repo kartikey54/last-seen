@@ -193,7 +193,6 @@ private class App {
             sound.win()
         }
         result.open(match, goal, won, challenge)
-        challenge = null
         show(Screen.RESULT)
     }
 

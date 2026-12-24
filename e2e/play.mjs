@@ -226,8 +226,16 @@ await Promise.all([
     await t.page.locator("#host-prizes").fill("10");
     const few = await number(t.page, "#dial");
     assert.ok(few > many, `${few} should be harder than ${many}`);
+    await t.page.locator("#host-code").fill("2468");
     await t.page.locator("#host-close").click();
     assert.equal(await number(t.page, "#prize-score"), few);
+    let answer = "1111";
+    t.page.on("dialog", (d) => d.accept(answer));
+    await t.page.keyboard.press("h");
+    assert.ok(await t.page.locator("#host").isHidden(), "a wrong code opened the panel");
+    answer = "2468";
+    await t.page.keyboard.press("h");
+    assert.ok(await t.page.locator("#host").isVisible());
     assert.deepEqual(t.errors, []);
     await t.close();
   }),

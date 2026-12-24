@@ -21,6 +21,7 @@ external interface Window : EventTarget {
     fun setTimeout(callback: () -> Unit, ms: Int): Int
     fun matchMedia(query: String): MediaQuery
     fun confirm(message: String): Boolean
+    fun prompt(message: String): String?
 }
 
 external interface MediaQuery {

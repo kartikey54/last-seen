@@ -1,9 +1,8 @@
 package lastseen
 
 /**
- * A small seeded generator (mulberry32). The whole match is a function of its seed, which is what
- * makes a challenge link replay the exact reads somebody else faced. It uses integer maths only, so the
- * JVM lab and the browser build agree bit for bit.
+ * A seeded generator (mulberry32). A match depends only on its seed, so a challenge link can replay
+ * the same five reads for a friend. All of it is integer maths, so the JVM and the browser agree exactly.
  */
 class Rng(seed: Int) {
     private var state = seed
