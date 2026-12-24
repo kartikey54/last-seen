@@ -1,0 +1,34 @@
+#!/bin/bash
+# Runs IntelliJ IDEA's own inspections and formatter check on this project from the command line
+# and writes a readable summary to docs/idea-inspections.txt. Close IDEA first, then: ./inspect.sh
+# The project expects a JDK named "jbr-25" (any JDK 17 or later; File > Project Structure > SDKs).
+set -euo pipefail
+cd "$(dirname "$0")"
+IDEA="${IDEA:-/Applications/IntelliJ IDEA.app/Contents}"
+OUT="$PWD/build/inspect"
+rm -rf "$OUT" && mkdir -p build docs
+[ -d build/engine ] || ./build.sh test
+
+"$IDEA/MacOS/idea" format -s "$PWD/.idea/codeStyles/Project.xml" -r -m "*.kt" -dry engine lab web >build/format.log 2>&1 || true
+"$IDEA/MacOS/idea" inspect "$PWD" "$PWD/.idea/inspectionProfiles/Project_Default.xml" "$OUT" -v0 -format json >build/inspect.log 2>&1
+[ -n "$(ls -A "$OUT" 2>/dev/null)" ] || { tail -3 build/inspect.log; exit 1; }
+
+node - "$OUT" >docs/idea-inspections.txt <<'JS'
+const fs = require("node:fs"), path = require("node:path");
+const dir = process.argv[2];
+const strip = (s) => (s ?? "").replace(/<[^>]*>/g, "");
+let total = 0;
+const lines = [];
+for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json") && !f.startsWith(".")).sort()) {
+  for (const p of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).problems ?? []) {
+    total++;
+    lines.push(`${p.file.split("$PROJECT_DIR$/").pop()}:${p.line}  ${path.basename(f, ".json")}  ${strip(p.description)}`);
+  }
+}
+const app = fs.readFileSync("build/format.log", "utf8");
+console.log(app.split("\n")[0].replace(" Formatter", ""));
+console.log(`Formatter: ${app.match(/\d+ file\(s\) are well formed/)?.[0]} of ${app.match(/(\d+) file\(s\) checked/)?.[1]} Kotlin files`);
+console.log(`Inspections: ${total} findings left\n`);
+console.log(lines.join("\n"));
+JS
+cat docs/idea-inspections.txt
