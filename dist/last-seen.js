@@ -10201,7 +10201,7 @@ globalThis['last-seen'] = function (_) {
         break;
       case 2:
         $this.uj_1.vk();
-        cue($this, kind.nf_1 === 1 ? 'Where will they be?' : 'Where will all ' + kind.nf_1 + ' be?');
+        cue($this, listOf_0(['Where will they be?', 'Where will both be?', 'Where will all three be?']).n(kind.nf_1 - 1 | 0));
         // Inline function 'kotlin.collections.forEach' call
 
         var progression = get_indices($this.hk_1);

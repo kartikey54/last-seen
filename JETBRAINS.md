@@ -22,7 +22,7 @@ Last Seen is written in Kotlin and built, tested, formatted and inspected with I
 
 **The project looked clean when it was not being read.** With the engine as a JVM module and the browser code as a JavaScript module, IDEA could not see one from the other. Linking the engine folder into the browser module did not help: IDEA then reported 206 pieces of "unreachable code" in a file that plainly runs, because a type it could not find made everything after it look dead. A function with a known flaw, planted in the browser code, went unreported. The fix was to put both in one JavaScript module and give the simulator the compiled engine as a library. The planted flaw was then reported, and the false alarms were gone.
 
-**An old answer.** One report listed a file that had already been deleted, because IDEA was reading a cached view of the folder. Reports are now taken from a clean cache.
+**An old answer.** One report listed a file that had already been deleted, because IDEA was reading a cached view of the folder. The report in this repository was taken with a clean cache.
 
 ## What is left
 

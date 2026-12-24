@@ -138,7 +138,7 @@ private class App {
             Phase.WATCH -> cue("Watch")
             Phase.DARK -> {
                 sound.lightsOut()
-                cue(if (kind.runners == 1) "Where will they be?" else "Where will all ${kind.runners} be?")
+                cue(listOf("Where will they be?", "Where will both be?", "Where will all three be?")[kind.runners - 1])
                 cursors.indices.forEach { if (cursors[it] != null) cursors[it] = Vec(6.5, 6.5) }
             }
 

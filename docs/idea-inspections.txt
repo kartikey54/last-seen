@@ -1,18 +1,17 @@
 IntelliJ IDEA 2026.3.2, build IU-263.9005.84
 Formatter: 18 of 18 Kotlin files need no changes
-Inspections: 24 findings left
+Inspections: 23 findings left
 
 site/style.css:123  CssUnresolvedCustomProperty  Cannot resolve --left custom property
 site/style.css:156  CssUnresolvedCustomProperty  Cannot resolve --fill custom property
 site/style.css:165  CssUnresolvedCustomProperty  Cannot resolve --left custom property
-site/style.css:97  CssUnusedSymbol  Selector points is never used
 site/style.css:106  CssUnusedSymbol  Selector done is never used
 site/style.css:107  CssUnusedSymbol  Selector now is never used
 site/style.css:129  CssUnusedSymbol  Selector slot is never used
-site/style.css:155  CssUnusedSymbol  Selector points is never used
 site/style.css:156  CssUnusedSymbol  Selector bar is never used
 site/style.css:185  CssUnusedSymbol  Selector off is never used
 engine/src/Rng.kt:6  GrazieInspection  It seems that an article is missing.
+README.md:7  GrazieInspection  An apostrophe may be missing.
 site/index.html:118  HtmlUnknownTarget  Cannot resolve file 'last-seen.js'
 e2e/play.mjs:207  JSCheckFunctionSignatures  Invalid number of arguments, expected 1..2
 e2e/play.mjs:12  JSUnresolvedReference  Unresolved variable or type process
