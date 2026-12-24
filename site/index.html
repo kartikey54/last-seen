@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Last Seen</title>
+<meta name="description" content="Watch the runner. The lights go out. Tap where they will be when the lights come back.">
+<meta name="theme-color" content="#17131f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="attract" data-seats="1" data-phase="ready">
+<canvas id="stage" aria-label="Game arena"></canvas>
+
+<main id="ui">
+  <div id="slot" class="slot"></div>
+  <div id="slot-a" class="slot"></div>
+  <div id="slot-b" class="slot"></div>
+
+  <section class="attract lead">
+    <p id="event" title="Hold for host settings">Booth</p>
+    <h1>Last <br>Seen</h1>
+    <p class="how">Watch the runner. The lights go out. Tap where they will be when the lights <em>come back</em>.</p>
+    <p id="dare" hidden></p>
+    <div class="buttons">
+      <button id="play" class="primary">Play</button>
+      <button id="duel">Duel</button>
+    </div>
+  </section>
+  <section class="attract side">
+    <div id="prize" hidden><span>Win a prize at</span><strong id="prize-score"></strong></div>
+    <h2>Best today</h2>
+    <ol id="board" class="board"></ol>
+    <p id="board-empty">No scores yet. Yours goes first.</p>
+    <p id="storage" hidden>This browser is blocking storage, so scores will be lost on reload.</p>
+  </section>
+
+  <section class="play lead">
+    <p id="read-number"></p>
+    <h2 id="read-title"></h2>
+    <p id="read-hint"></p>
+    <div id="pips"><i id="pip-0"></i><i id="pip-1"></i><i id="pip-2"></i><i id="pip-3"></i><i id="pip-4"></i></div>
+  </section>
+  <p class="play" id="cue" aria-live="polite"></p>
+  <section class="play side">
+    <p class="label">Score</p>
+    <strong id="score">0</strong>
+    <div id="nerve"><span>Early call bonus</span><i></i></div>
+    <p id="goal" hidden><span id="goal-label"></span> <b id="goal-score"></b></p>
+  </section>
+  <strong class="duel-score a" id="score-a">0</strong>
+  <strong class="duel-score b" id="score-b">0</strong>
+
+  <section class="result card">
+    <div class="summary">
+      <h2 id="result-title"></h2>
+      <p id="result-note"></p>
+      <strong id="total"></strong>
+      <p id="rank"></p>
+      <ol id="reads"></ol>
+    </div>
+    <div class="sign">
+      <h3>Sign the board</h3>
+      <div class="letters">
+        <div><button id="up-0" aria-label="First letter up">&#9650;</button><b id="letter-0">A</b><button id="down-0" aria-label="First letter down">&#9660;</button></div>
+        <div><button id="up-1" aria-label="Second letter up">&#9650;</button><b id="letter-1">A</b><button id="down-1" aria-label="Second letter down">&#9660;</button></div>
+        <div><button id="up-2" aria-label="Third letter up">&#9650;</button><b id="letter-2">A</b><button id="down-2" aria-label="Third letter down">&#9660;</button></div>
+      </div>
+      <div id="take-home"><canvas id="qr" role="img" aria-label="QR code for a challenge link"></canvas><p>Scan to dare a friend with these same five reads.</p></div>
+      <div class="buttons">
+        <button id="again" class="primary">Play again</button>
+        <button id="done">Save and finish</button>
+      </div>
+    </div>
+    <i id="idle"></i>
+  </section>
+
+  <section class="duel-result card">
+    <h2 id="duel-title"></h2>
+    <div class="versus"><strong id="duel-a"></strong><strong id="duel-b"></strong></div>
+    <div class="buttons">
+      <button id="rematch" class="primary">Rematch</button>
+      <button id="duel-done">Finish</button>
+    </div>
+  </section>
+</main>
+
+<div id="host" role="dialog" aria-modal="true" aria-label="Host settings" hidden>
+  <form id="host-form" autocomplete="off">
+    <header><h2>Host</h2><button type="button" id="host-close">Back to the game</button></header>
+    <div class="columns">
+      <div>
+        <label>Event name <input id="host-event" maxlength="28"></label>
+        <label class="check"><input type="checkbox" id="host-prizes-on"> Give out prizes</label>
+        <div id="host-prize-fields" class="pair">
+          <label>Prizes left <input id="host-prizes" type="number" min="0" max="9999" inputmode="numeric"></label>
+          <label>Hours until close <input id="host-hours" type="number" min="0.1" max="24" step="any" inputmode="decimal"></label>
+        </div>
+        <label>Web address for take-home links <input id="host-link" type="url" placeholder="Uses this page's address if empty"></label>
+        <label class="check"><input type="checkbox" id="host-sound"> Sound</label>
+        <label class="check"><input type="checkbox" id="host-calm"> Calm view (no camera sway)</label>
+      </div>
+      <div>
+        <p class="label">Score to beat</p>
+        <strong id="dial"></strong>
+        <p id="dial-note"></p>
+        <dl>
+          <div><dt>Plays</dt><dd id="stat-plays"></dd></div>
+          <div><dt>Plays an hour</dt><dd id="stat-rate"></dd></div>
+          <div><dt>Prizes won</dt><dd id="stat-won"></dd></div>
+        </dl>
+        <p class="links"><a id="host-export">Export scores</a> <button type="button" id="host-clear">Clear scores</button></p>
+        <p class="fine">Scores stay in this browser. The game stores three letters and a score, and sends nothing anywhere.</p>
+      </div>
+    </div>
+  </form>
+</div>
+<script src="last-seen.js"></script>
+</body>
+</html>
