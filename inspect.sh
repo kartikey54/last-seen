@@ -21,13 +21,14 @@ let total = 0;
 const lines = [];
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json") && !f.startsWith(".")).sort()) {
   for (const p of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).problems ?? []) {
+    if (p.file.endsWith("docs/idea-inspections.txt")) continue; // its own last report
     total++;
     lines.push(`${p.file.split("$PROJECT_DIR$/").pop()}:${p.line}  ${path.basename(f, ".json")}  ${strip(p.description)}`);
   }
 }
 const app = fs.readFileSync("build/format.log", "utf8");
 console.log(app.split("\n")[0].replace(" Formatter", ""));
-console.log(`Formatter: ${app.match(/\d+ file\(s\) are well formed/)?.[0]} of ${app.match(/(\d+) file\(s\) checked/)?.[1]} Kotlin files`);
+console.log(`Formatter: ${app.match(/(\d+) file\(s\) are well formed/)?.[1]} of ${app.match(/(\d+) file\(s\) checked/)?.[1]} Kotlin files need no changes`);
 console.log(`Inspections: ${total} findings left\n`);
 console.log(lines.join("\n"));
 JS

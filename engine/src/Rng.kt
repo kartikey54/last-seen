@@ -1,7 +1,7 @@
 package lastseen
 
 /**
- * Small seeded generator (mulberry32). The whole match is a function of its seed, which is what
+ * A small seeded generator (mulberry32). The whole match is a function of its seed, which is what
  * makes a challenge link replay the exact reads somebody else faced. It uses integer maths only, so the
  * JVM lab and the browser build agree bit for bit.
  */
