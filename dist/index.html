@@ -96,7 +96,7 @@
           <label>Prizes left <input id="host-prizes" type="number" min="0" max="9999" inputmode="numeric"></label>
           <label>Hours until close <input id="host-hours" type="number" min="0.1" max="24" step="any" inputmode="decimal"></label>
         </div>
-        <label>Web address for take-home links <input id="host-link" type="url" placeholder="Uses this page's address if empty"></label>
+        <label>Web address for take-home links <input id="host-link" type="url" placeholder="Needed for QR codes when run from a file"></label>
         <label class="check"><input type="checkbox" id="host-sound"> Sound</label>
         <label class="check"><input type="checkbox" id="host-calm"> Calm view (no camera sway)</label>
       </div>
@@ -110,7 +110,7 @@
           <div><dt>Prizes won</dt><dd id="stat-won"></dd></div>
         </dl>
         <p class="links"><a id="host-export">Export scores</a> <button type="button" id="host-clear">Clear scores</button></p>
-        <p class="fine">Scores stay in this browser. The game stores three letters and a score, and sends nothing anywhere.</p>
+        <p class="fine">Scores stay in this browser. The game stores three letters, a score and the time of play, and sends nothing anywhere.</p>
       </div>
     </div>
   </form>

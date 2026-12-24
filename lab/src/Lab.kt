@@ -7,7 +7,7 @@ import lastseen.Rng
 import lastseen.Score
 import lastseen.Skill
 
-/** `./gradlew lab`: does skill pay, how long is a match, and does the prize dial land? */
+/** `./build.sh lab`: does skill pay, how long is a match, and does the prize dial land? */
 fun main() {
     println("Match length: ${"%.1f".format(Match.LENGTH)} s, best possible score: ${Score.MAX}")
     println()

@@ -205,4 +205,7 @@ external interface BufferSource : AudioNode {
 
 fun byId(id: String): Element = document.getElementById(id) ?: error("missing #$id")
 
+/** When today began, on this machine's clock. */
+fun today(): Double = js("new Date().setHours(0, 0, 0, 0)").unsafeCast<Double>()
+
 fun now(): Double = js("Date.now()").unsafeCast<Double>()

@@ -39,12 +39,17 @@ class Board(saved: List<Entry> = emptyList()) {
         entries += entry
     }
 
-    fun top(count: Int): List<Entry> = entries.sortedWith(compareByDescending<Entry> { it.score }.thenBy { it.at }).take(count)
+    /** The best entries played at or after [since]. */
+    fun top(count: Int, since: Double = 0.0): List<Entry> = entries.filter { it.at >= since }
+        .sortedWith(compareByDescending<Entry> { it.score }.thenBy { it.at }).take(count)
 
-    fun rankOf(score: Int): Int = entries.count { it.score > score } + 1
+    fun rankOf(score: Int, since: Double = 0.0): Int = entries.count { it.at >= since && it.score > score } + 1
 
-    /** Share of earlier players this score beats, or null while there are too few to be meaningful. */
-    fun beats(score: Int): Int? = if (entries.size < 10) null else entries.count { it.score < score } * 100 / entries.size
+    /** Share of the day's earlier players this score beats, or null while there are too few to be meaningful. */
+    fun beats(score: Int, since: Double = 0.0): Int? {
+        val day = entries.filter { it.at >= since }
+        return if (day.size < 10) null else day.count { it.score < score } * 100 / day.size
+    }
 
     /** Plays per hour over the recent past, or null until there is enough of a queue to measure. */
     fun perHour(now: Double): Double? {

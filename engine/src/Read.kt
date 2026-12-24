@@ -116,11 +116,11 @@ object ReadFactory {
         // Something must be learnable: a turn after the last footsteps would be a coin toss.
         val lastNoise = kind.noises.lastOrNull()?.let { kind.watch + kind.dark * it } ?: kind.watch
         val late = route.turnsBetween(lastNoise, kind.total)
+        if (late > 0) return false
         return when (kind) {
-            ReadKind.OPENER -> turns == 0
-            ReadKind.ROTATE -> turns in 1..2 && late == 0
-            ReadKind.FAKE -> late <= 1
-            else -> late <= 1 && turns <= 3
+            ReadKind.OPENER -> true
+            ReadKind.ROTATE -> turns in 1..2
+            else -> turns <= 3
         }
     }
 }

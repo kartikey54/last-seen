@@ -714,6 +714,18 @@ globalThis['last-seen'] = function (_) {
     }
     return optimizeReadOnlyList(list);
   }
+  function average(_this__u8e3s4) {
+    var sum = 0.0;
+    var count = 0;
+    var _iterator__ex2g4s = _this__u8e3s4.g();
+    while (_iterator__ex2g4s.h()) {
+      var element = _iterator__ex2g4s.i();
+      sum = sum + element;
+      count = count + 1 | 0;
+      checkCountOverflow(count);
+    }
+    return count === 0 ? NaN : sum / count;
+  }
   function single_0(_this__u8e3s4) {
     if (isInterface(_this__u8e3s4, KtList))
       return single_1(_this__u8e3s4);
@@ -7693,16 +7705,28 @@ globalThis['last-seen'] = function (_) {
     // Inline function 'kotlin.collections.plusAssign' call
     this.ee_1.e(entry);
   };
-  protoOf(Board).ge = function (count) {
+  protoOf(Board).ge = function (count, since) {
+    // Inline function 'kotlin.collections.filter' call
+    var tmp0 = this.ee_1;
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination = ArrayList_init_$Create$();
+    var _iterator__ex2g4s = tmp0.g();
+    while (_iterator__ex2g4s.h()) {
+      var element = _iterator__ex2g4s.i();
+      if (element.vd_1 >= since) {
+        destination.e(element);
+      }
+    }
+    var tmp = destination;
     // Inline function 'kotlin.comparisons.compareByDescending' call
-    var tmp = Board$top$lambda;
+    var tmp_0 = Board$top$lambda;
     // Inline function 'kotlin.comparisons.thenBy' call
-    var this_0 = new sam$kotlin_Comparator$0_0(tmp);
-    var tmp_0 = Board$top$lambda_0(this_0);
-    var tmp$ret$1 = new sam$kotlin_Comparator$0_0(tmp_0);
-    return take(sortedWith(this.ee_1, tmp$ret$1), count);
+    var this_0 = new sam$kotlin_Comparator$0_0(tmp_0);
+    var tmp_1 = Board$top$lambda_0(this_0);
+    var tmp$ret$4 = new sam$kotlin_Comparator$0_0(tmp_1);
+    return take(sortedWith(tmp, tmp$ret$4), count);
   };
-  protoOf(Board).he = function (score) {
+  protoOf(Board).he = function (score, since) {
     var tmp0 = this.ee_1;
     var tmp$ret$0;
     $l$block: {
@@ -7721,7 +7745,7 @@ globalThis['last-seen'] = function (_) {
       var _iterator__ex2g4s = tmp0.g();
       while (_iterator__ex2g4s.h()) {
         var element = _iterator__ex2g4s.i();
-        if (element.ud_1 > score) {
+        if (element.vd_1 >= since && element.ud_1 > score) {
           count = count + 1 | 0;
           checkCountOverflow(count);
         }
@@ -7730,37 +7754,48 @@ globalThis['last-seen'] = function (_) {
     }
     return tmp$ret$0 + 1 | 0;
   };
-  protoOf(Board).ie = function (score) {
+  protoOf(Board).ie = function (score, since) {
+    // Inline function 'kotlin.collections.filter' call
+    var tmp0 = this.ee_1;
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination = ArrayList_init_$Create$();
+    var _iterator__ex2g4s = tmp0.g();
+    while (_iterator__ex2g4s.h()) {
+      var element = _iterator__ex2g4s.i();
+      if (element.vd_1 >= since) {
+        destination.e(element);
+      }
+    }
+    var day = destination;
     var tmp;
-    if (this.ee_1.j() < 10) {
+    if (day.j() < 10) {
       tmp = null;
     } else {
-      var tmp0 = this.ee_1;
-      var tmp$ret$0;
+      var tmp$ret$3;
       $l$block: {
         // Inline function 'kotlin.collections.count' call
         var tmp_0;
-        if (isInterface(tmp0, Collection)) {
-          tmp_0 = tmp0.o();
+        if (isInterface(day, Collection)) {
+          tmp_0 = day.o();
         } else {
           tmp_0 = false;
         }
         if (tmp_0) {
-          tmp$ret$0 = 0;
+          tmp$ret$3 = 0;
           break $l$block;
         }
         var count = 0;
-        var _iterator__ex2g4s = tmp0.g();
-        while (_iterator__ex2g4s.h()) {
-          var element = _iterator__ex2g4s.i();
-          if (element.ud_1 < score) {
+        var _iterator__ex2g4s_0 = day.g();
+        while (_iterator__ex2g4s_0.h()) {
+          var element_0 = _iterator__ex2g4s_0.i();
+          if (element_0.ud_1 < score) {
             count = count + 1 | 0;
             checkCountOverflow(count);
           }
         }
-        tmp$ret$0 = count;
+        tmp$ret$3 = count;
       }
-      tmp = imul(tmp$ret$0, 100) / this.ee_1.j() | 0;
+      tmp = imul(tmp$ret$3, 100) / day.j() | 0;
     }
     return tmp;
   };
@@ -8040,7 +8075,6 @@ globalThis['last-seen'] = function (_) {
     var tmp_0 = this;
     // Inline function 'kotlin.collections.mutableListOf' call
     tmp_0.kg_1 = ArrayList_init_$Create$();
-    this.lg_1 = -1;
   }
   protoOf(Seat).tf = function () {
     // Inline function 'kotlin.collections.sumOf' call
@@ -8056,7 +8090,7 @@ globalThis['last-seen'] = function (_) {
   function step($this) {
     var tmp = $this;
     var tmp_0;
-    switch ($this.qg_1.r1_1) {
+    switch ($this.pg_1.r1_1) {
       case 0:
         tmp_0 = Phase_WATCH_getInstance();
         break;
@@ -8064,25 +8098,24 @@ globalThis['last-seen'] = function (_) {
         tmp_0 = Phase_DARK_getInstance();
         break;
       case 2:
-        var _iterator__ex2g4s = $this.og_1.g();
+        var _iterator__ex2g4s = $this.ng_1.g();
         while (_iterator__ex2g4s.h()) {
           var seat = _iterator__ex2g4s.i();
           var tmp0 = seat.kg_1;
           // Inline function 'kotlin.collections.plusAssign' call
-          var element = Score_getInstance().fg($this.tg(), seat.jg_1);
+          var element = Score_getInstance().fg($this.sg(), seat.jg_1);
           tmp0.e(element);
-          seat.lg_1 = -1;
         }
 
         tmp_0 = Phase_REVEAL_getInstance();
         break;
       case 3:
         var tmp_1;
-        if ($this.pg_1 === get_lastIndex_1($this.ng_1)) {
+        if ($this.og_1 === get_lastIndex_1($this.mg_1)) {
           tmp_1 = Phase_DONE_getInstance();
         } else {
-          $this.pg_1 = $this.pg_1 + 1 | 0;
-          var _iterator__ex2g4s_0 = $this.og_1.g();
+          $this.og_1 = $this.og_1 + 1 | 0;
+          var _iterator__ex2g4s_0 = $this.ng_1.g();
           while (_iterator__ex2g4s_0.h()) {
             var seat_0 = _iterator__ex2g4s_0.i();
             seat_0.jg_1.i2();
@@ -8099,11 +8132,12 @@ globalThis['last-seen'] = function (_) {
         noWhenBranchMatchedException();
         break;
     }
-    tmp.qg_1 = tmp_0;
-    $this.sg_1($this.qg_1);
+    tmp.pg_1 = tmp_0;
+    $this.rg_1($this.pg_1);
   }
   function Companion_17() {
     Companion_instance_17 = this;
+    this.tg_1 = -1;
     this.ug_1 = 2.0;
     this.vg_1 = 1.3;
     this.wg_1 = 2.6;
@@ -8131,8 +8165,8 @@ globalThis['last-seen'] = function (_) {
   function Match(seed, seats) {
     Companion_getInstance_17();
     seats = seats === VOID ? 1 : seats;
-    this.mg_1 = seed;
-    this.ng_1 = ReadFactory_instance.eg(this.mg_1);
+    this.lg_1 = seed;
+    this.mg_1 = ReadFactory_instance.eg(this.lg_1);
     var tmp = this;
     // Inline function 'kotlin.collections.List' call
     // Inline function 'kotlin.collections.MutableList' call
@@ -8147,27 +8181,27 @@ globalThis['last-seen'] = function (_) {
         list.e(tmp$ret$4);
       }
        while (inductionVariable < seats);
-    tmp.og_1 = list;
-    this.pg_1 = 0;
-    this.qg_1 = Phase_READY_getInstance();
-    this.rg_1 = 0.0;
+    tmp.ng_1 = list;
+    this.og_1 = 0;
+    this.pg_1 = Phase_READY_getInstance();
+    this.qg_1 = 0.0;
     var tmp_0 = this;
-    tmp_0.sg_1 = Match$onPhase$lambda;
+    tmp_0.rg_1 = Match$onPhase$lambda;
   }
-  protoOf(Match).tg = function () {
-    return this.ng_1.n(this.pg_1);
+  protoOf(Match).sg = function () {
+    return this.mg_1.n(this.og_1);
   };
   protoOf(Match).zg = function () {
     var tmp;
-    switch (this.qg_1.r1_1) {
+    switch (this.pg_1.r1_1) {
       case 0:
-        tmp = this.pg_1 === 0 ? 2.0 : 1.3;
+        tmp = this.og_1 === 0 ? 2.0 : 1.3;
         break;
       case 1:
-        tmp = this.tg().cf_1.of_1;
+        tmp = this.sg().cf_1.of_1;
         break;
       case 2:
-        tmp = this.tg().cf_1.pf_1;
+        tmp = this.sg().cf_1.pf_1;
         break;
       case 3:
         tmp = 2.6;
@@ -8183,19 +8217,19 @@ globalThis['last-seen'] = function (_) {
   };
   protoOf(Match).ah = function () {
     var tmp;
-    switch (this.qg_1.r1_1) {
+    switch (this.pg_1.r1_1) {
       case 0:
         tmp = 0.0;
         break;
       case 1:
-        tmp = this.rg_1;
+        tmp = this.qg_1;
         break;
       case 2:
-        tmp = this.tg().cf_1.of_1 + this.rg_1;
+        tmp = this.sg().cf_1.of_1 + this.qg_1;
         break;
       case 3:
       case 4:
-        tmp = this.tg().cf_1.tf();
+        tmp = this.sg().cf_1.tf();
         break;
       default:
         noWhenBranchMatchedException();
@@ -8204,20 +8238,20 @@ globalThis['last-seen'] = function (_) {
     return tmp;
   };
   protoOf(Match).bh = function () {
-    return this.qg_1.equals(Phase_DARK_getInstance()) ? 1 - this.rg_1 / this.tg().cf_1.pf_1 : 0.0;
+    return this.pg_1.equals(Phase_DARK_getInstance()) ? 1 - this.qg_1 / this.sg().cf_1.pf_1 : 0.0;
   };
   protoOf(Match).ch = function (seconds) {
-    this.rg_1 = this.rg_1 + seconds;
-    while (!this.qg_1.equals(Phase_DONE_getInstance()) && this.rg_1 >= this.zg()) {
-      this.rg_1 = this.rg_1 - this.zg();
+    this.qg_1 = this.qg_1 + seconds;
+    while (!this.pg_1.equals(Phase_DONE_getInstance()) && this.qg_1 >= this.zg()) {
+      this.qg_1 = this.qg_1 - this.zg();
       step(this);
     }
   };
   protoOf(Match).dh = function (seat, spot) {
-    if (!this.qg_1.equals(Phase_DARK_getInstance()))
-      return false;
-    var s = this.og_1.n(seat);
-    var tmp0 = get_indices_0(s.jg_1);
+    if (!this.pg_1.equals(Phase_DARK_getInstance()))
+      return -1;
+    var calls = this.ng_1.n(seat).jg_1;
+    var tmp0 = get_indices_0(calls);
     var tmp$ret$0;
     $l$block_0: {
       // Inline function 'kotlin.collections.minByOrNull' call
@@ -8232,10 +8266,10 @@ globalThis['last-seen'] = function (_) {
         break $l$block_0;
       }
       var it = minElem;
-      var minValue = s.jg_1.n(it).eh_1.pc(spot);
+      var minValue = calls.n(it).eh_1.pc(spot);
       do {
         var e = iterator.i();
-        var v = s.jg_1.n(e).eh_1.pc(spot);
+        var v = calls.n(e).eh_1.pc(spot);
         if (compareTo(minValue, v) > 0) {
           minElem = e;
           minValue = v;
@@ -8245,38 +8279,90 @@ globalThis['last-seen'] = function (_) {
       tmp$ret$0 = minElem;
     }
     var near = tmp$ret$0;
-    var tmp = s;
-    var tmp_0;
-    if (!(near == null) && s.jg_1.n(near).eh_1.pc(spot) < 0.8) {
-      tmp_0 = near;
-    } else if (s.jg_1.j() < this.tg().cf_1.nf_1) {
-      var tmp0_0 = s.jg_1;
+    var tmp;
+    if (!(near == null) && calls.n(near).eh_1.pc(spot) < 0.8) {
+      tmp = near;
+    } else if (calls.j() < this.sg().cf_1.nf_1) {
       // Inline function 'kotlin.collections.plusAssign' call
       var element = new Call(spot, this.bh());
-      tmp0_0.e(element);
-      tmp_0 = get_lastIndex_1(s.jg_1);
+      calls.e(element);
+      tmp = get_lastIndex_1(calls);
     } else {
-      var tmp_1;
+      var tmp_0;
       if (near == null) {
-        return false;
+        return -1;
       } else {
-        tmp_1 = near;
+        tmp_0 = near;
       }
-      tmp_0 = tmp_1;
+      tmp = tmp_0;
     }
-    tmp.lg_1 = tmp_0;
-    this.gh(seat, spot);
-    return true;
+    var held = tmp;
+    this.gh(seat, held, spot);
+    return held;
   };
-  protoOf(Match).gh = function (seat, spot) {
-    var s = this.og_1.n(seat);
-    if (!this.qg_1.equals(Phase_DARK_getInstance()) || s.lg_1 < 0)
+  protoOf(Match).gh = function (seat, held, spot) {
+    var calls = this.ng_1.n(seat).jg_1;
+    if (!this.pg_1.equals(Phase_DARK_getInstance()) || !(0 <= held ? held <= (calls.j() - 1 | 0) : false))
       return Unit_instance;
-    var limit = this.tg().df_1.dd_1;
-    s.jg_1.e2(s.lg_1, new Call(new Vec(coerceIn(spot.lc_1, 0.0, limit), coerceIn(spot.mc_1, 0.0, limit)), this.bh()));
+    var limit = this.sg().df_1.dd_1;
+    calls.e2(held, new Call(new Vec(coerceIn(spot.lc_1, 0.0, limit), coerceIn(spot.mc_1, 0.0, limit)), this.bh()));
   };
-  protoOf(Match).hh = function (seat) {
-    this.og_1.n(seat).lg_1 = -1;
+  protoOf(Match).hh = function () {
+    var tmp0 = this.ng_1;
+    var tmp$ret$0;
+    $l$block_2: {
+      // Inline function 'kotlin.collections.all' call
+      var tmp;
+      if (isInterface(tmp0, Collection)) {
+        tmp = tmp0.o();
+      } else {
+        tmp = false;
+      }
+      if (tmp) {
+        tmp$ret$0 = true;
+        break $l$block_2;
+      }
+      var _iterator__ex2g4s = tmp0.g();
+      while (_iterator__ex2g4s.h()) {
+        var element = _iterator__ex2g4s.i();
+        var tmp_0;
+        if (element.kg_1.j() >= 2) {
+          var tmp0_0 = element.kg_1;
+          var tmp$ret$2;
+          $l$block_1: {
+            // Inline function 'kotlin.collections.all' call
+            var tmp_1;
+            if (isInterface(tmp0_0, Collection)) {
+              tmp_1 = tmp0_0.o();
+            } else {
+              tmp_1 = false;
+            }
+            if (tmp_1) {
+              tmp$ret$2 = true;
+              break $l$block_1;
+            }
+            var _iterator__ex2g4s_0 = tmp0_0.g();
+            while (_iterator__ex2g4s_0.h()) {
+              var element_0 = _iterator__ex2g4s_0.i();
+              if (!(element_0.ih() == null)) {
+                tmp$ret$2 = false;
+                break $l$block_1;
+              }
+            }
+            tmp$ret$2 = true;
+          }
+          tmp_0 = tmp$ret$2;
+        } else {
+          tmp_0 = false;
+        }
+        if (!tmp_0) {
+          tmp$ret$0 = false;
+          break $l$block_2;
+        }
+      }
+      tmp$ret$0 = true;
+    }
+    return tmp$ret$0;
   };
   function Phase_READY_getInstance() {
     Phase_initEntries();
@@ -8299,16 +8385,16 @@ globalThis['last-seen'] = function (_) {
     return Phase_DONE_instance;
   }
   function sam$kotlin_Comparator$0_1(function_0) {
-    this.ih_1 = function_0;
+    this.jh_1 = function_0;
   }
   protoOf(sam$kotlin_Comparator$0_1).r7 = function (a, b) {
-    return this.ih_1(a, b);
+    return this.jh_1(a, b);
   };
   protoOf(sam$kotlin_Comparator$0_1).compare = function (a, b) {
     return this.r7(a, b);
   };
   protoOf(sam$kotlin_Comparator$0_1).a2 = function () {
-    return this.ih_1;
+    return this.jh_1;
   };
   protoOf(sam$kotlin_Comparator$0_1).equals = function (other) {
     var tmp;
@@ -8348,7 +8434,7 @@ globalThis['last-seen'] = function (_) {
   }
   function PrizeDial$_get_prior_$ref_4tobro() {
     return constructCallableReference(function (p0) {
-      return p0.oh();
+      return p0.ph();
     }, 1, 0, 0);
   }
   function PrizeDial$target$lambda(a, b) {
@@ -8359,27 +8445,27 @@ globalThis['last-seen'] = function (_) {
   }
   function PrizeDial() {
     PrizeDial_instance = this;
-    this.jh_1 = 50;
-    this.kh_1 = 20.0;
-    this.lh_1 = 150;
-    this.mh_1 = 0.6;
+    this.kh_1 = 50;
+    this.lh_1 = 20.0;
+    this.mh_1 = 150;
+    this.nh_1 = 0.6;
     var tmp = this;
-    tmp.nh_1 = lazy(PrizeDial$prior$delegate$lambda);
+    tmp.oh_1 = lazy(PrizeDial$prior$delegate$lambda);
   }
-  protoOf(PrizeDial).oh = function () {
-    var tmp0 = this.nh_1;
+  protoOf(PrizeDial).ph = function () {
+    var tmp0 = this.oh_1;
     var tmp = KProperty1;
     // Inline function 'kotlin.getValue' call
     getPropertyCallableRef('prior', 1, tmp, PrizeDial$_get_prior_$ref_4tobro(), null);
     return tmp0.m1();
   };
-  protoOf(PrizeDial).ph = function (scores, prizesLeft, hoursLeft, playersPerHour) {
+  protoOf(PrizeDial).qh = function (scores, prizesLeft, hoursLeft, playersPerHour) {
     if (prizesLeft <= 0)
       return null;
     var expected = playersPerHour * hoursLeft;
     var share = expected <= 0 ? 0.6 : coerceAtMost(prizesLeft / expected, 0.6);
     var seen = takeLast(scores, 150);
-    var priorEach = 20.0 / this.oh().j();
+    var priorEach = 20.0 / this.ph().j();
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(seen, 10));
@@ -8391,7 +8477,7 @@ globalThis['last-seen'] = function (_) {
     }
     var tmp = destination;
     // Inline function 'kotlin.collections.map' call
-    var this_0 = this.oh();
+    var this_0 = this.ph();
     // Inline function 'kotlin.collections.mapTo' call
     var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s_0 = this_0.g();
@@ -8434,10 +8520,10 @@ globalThis['last-seen'] = function (_) {
     return PrizeDial_instance;
   }
   function lengthBits($this, v) {
-    return v.qh_1 < 10 ? 8 : 16;
+    return v.rh_1 < 10 ? 8 : 16;
   }
   function capacity($this, v) {
-    return ((imul(v.uh_1, 8) - 4 | 0) - lengthBits($this, v) | 0) / 8 | 0;
+    return ((imul(v.vh_1, 8) - 4 | 0) - lengthBits($this, v) | 0) / 8 | 0;
   }
   function dataCodewords($this, v, bytes) {
     // Inline function 'kotlin.collections.mutableListOf' call
@@ -8451,7 +8537,7 @@ globalThis['last-seen'] = function (_) {
       dataCodewords$put(bits, element, 8);
     }
     // Inline function 'kotlin.comparisons.minOf' call
-    var b = imul(v.uh_1, 8) - bits.j() | 0;
+    var b = imul(v.vh_1, 8) - bits.j() | 0;
     // Inline function 'kotlin.repeat' call
     var times = Math.min(4, b);
     var inductionVariable = 0;
@@ -8487,7 +8573,7 @@ globalThis['last-seen'] = function (_) {
     }
     var out = toMutableList(destination);
     var pad = 236;
-    while (out.j() < v.uh_1) {
+    while (out.j() < v.vh_1) {
       // Inline function 'kotlin.collections.plusAssign' call
       var element_1 = pad;
       out.e(element_1);
@@ -8496,10 +8582,10 @@ globalThis['last-seen'] = function (_) {
     return out;
   }
   function interleave($this, v, data) {
-    var generator_0 = generator($this, v.rh_1);
+    var generator_0 = generator($this, v.sh_1);
     var from = 0;
     // Inline function 'kotlin.collections.map' call
-    var this_0 = v.sh_1;
+    var this_0 = v.th_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s = this_0.g();
@@ -8524,7 +8610,7 @@ globalThis['last-seen'] = function (_) {
     // Inline function 'kotlin.collections.mutableListOf' call
     var out = ArrayList_init_$Create$();
     var inductionVariable = 0;
-    var last = max(v.sh_1);
+    var last = max(v.th_1);
     if (inductionVariable < last)
       do {
         var i = inductionVariable;
@@ -8541,7 +8627,7 @@ globalThis['last-seen'] = function (_) {
       }
        while (inductionVariable < last);
     var inductionVariable_0 = 0;
-    var last_0 = v.rh_1;
+    var last_0 = v.sh_1;
     if (inductionVariable_0 < last_0)
       do {
         var i_0 = inductionVariable_0;
@@ -8624,7 +8710,7 @@ globalThis['last-seen'] = function (_) {
     return r;
   }
   function draw($this, v, codewords, mask) {
-    var n = v.vh_1;
+    var n = v.wh_1;
     var tmp = 0;
     // Inline function 'kotlin.arrayOfNulls' call
     var tmp_0 = Array(n);
@@ -8675,10 +8761,10 @@ globalThis['last-seen'] = function (_) {
         }
          while (inductionVariable_0 <= 4);
     }
-    var _iterator__ex2g4s_0 = v.th_1.g();
+    var _iterator__ex2g4s_0 = v.uh_1.g();
     while (_iterator__ex2g4s_0.h()) {
       var cy_0 = _iterator__ex2g4s_0.i();
-      var _iterator__ex2g4s_1 = v.th_1.g();
+      var _iterator__ex2g4s_1 = v.uh_1.g();
       $l$loop: while (_iterator__ex2g4s_1.h()) {
         var cx_0 = _iterator__ex2g4s_1.i();
         var onFinder = cx_0 === 6 && cy_0 === 6 || (cx_0 === 6 && cy_0 === (n - 7 | 0)) || (cx_0 === (n - 7 | 0) && cy_0 === 6);
@@ -8708,8 +8794,8 @@ globalThis['last-seen'] = function (_) {
       }
     }
     drawFormat($this, n, mask, Qr$Companion$draw$set$ref(n, dark, fixed));
-    if (v.qh_1 >= 7) {
-      drawVersion($this, n, v.qh_1, Qr$Companion$draw$set$ref(n, dark, fixed));
+    if (v.rh_1 >= 7) {
+      drawVersion($this, n, v.rh_1, Qr$Companion$draw$set$ref(n, dark, fixed));
     }
     drawData($this, n, codewords, mask, dark, fixed);
     return new Qr(n, dark);
@@ -8840,7 +8926,7 @@ globalThis['last-seen'] = function (_) {
   function penalty($this, q) {
     var total = 0;
     var inductionVariable = 0;
-    var last = q.wh_1;
+    var last = q.xh_1;
     if (inductionVariable < last)
       do {
         var a = inductionVariable;
@@ -8851,12 +8937,12 @@ globalThis['last-seen'] = function (_) {
           var run = 0;
           var last_0 = null;
           var inductionVariable_0 = 0;
-          var last_1 = q.wh_1;
+          var last_1 = q.xh_1;
           if (inductionVariable_0 < last_1)
             do {
               var b = inductionVariable_0;
               inductionVariable_0 = inductionVariable_0 + 1 | 0;
-              var on = vertical ? q.yh(a, b) : q.yh(b, a);
+              var on = vertical ? q.zh(a, b) : q.zh(b, a);
               run = on === last_0 ? run + 1 | 0 : 1;
               last_0 = on;
               if (run === 5)
@@ -8871,27 +8957,27 @@ globalThis['last-seen'] = function (_) {
        while (inductionVariable < last);
     var darkCount = 0;
     var inductionVariable_1 = 0;
-    var last_2 = q.wh_1;
+    var last_2 = q.xh_1;
     if (inductionVariable_1 < last_2)
       do {
         var r = inductionVariable_1;
         inductionVariable_1 = inductionVariable_1 + 1 | 0;
         var inductionVariable_2 = 0;
-        var last_3 = q.wh_1;
+        var last_3 = q.xh_1;
         if (inductionVariable_2 < last_3)
           do {
             var c = inductionVariable_2;
             inductionVariable_2 = inductionVariable_2 + 1 | 0;
-            if (q.yh(c, r)) {
+            if (q.zh(c, r)) {
               darkCount = darkCount + 1 | 0;
             }
-            if (r > 0 && c > 0 && q.yh(c, r) === q.yh(c - 1 | 0, r) && q.yh(c, r) === q.yh(c, r - 1 | 0) && q.yh(c, r) === q.yh(c - 1 | 0, r - 1 | 0))
+            if (r > 0 && c > 0 && q.zh(c, r) === q.zh(c - 1 | 0, r) && q.zh(c, r) === q.zh(c, r - 1 | 0) && q.zh(c, r) === q.zh(c - 1 | 0, r - 1 | 0))
               total = total + 3 | 0;
           }
            while (inductionVariable_2 < last_3);
       }
        while (inductionVariable_1 < last_2);
-    return total + imul(abs_0((imul(darkCount, 100) / imul(q.wh_1, q.wh_1) | 0) - 50 | 0) / 5 | 0, 10) | 0;
+    return total + imul(abs_0((imul(darkCount, 100) / imul(q.xh_1, q.xh_1) | 0) - 50 | 0) / 5 | 0, 10) | 0;
   }
   function dataCodewords$put(bits, value, count) {
     var inductionVariable = count - 1 | 0;
@@ -8921,18 +9007,18 @@ globalThis['last-seen'] = function (_) {
     return ((bits >>> i | 0) & 1) === 1;
   }
   function Version(number, eccPerBlock, blocks, align) {
-    this.qh_1 = number;
-    this.rh_1 = eccPerBlock;
-    this.sh_1 = blocks;
-    this.th_1 = align;
-    this.uh_1 = sum(this.sh_1);
-    this.vh_1 = 17 + imul(4, this.qh_1) | 0;
+    this.rh_1 = number;
+    this.sh_1 = eccPerBlock;
+    this.th_1 = blocks;
+    this.uh_1 = align;
+    this.vh_1 = sum(this.th_1);
+    this.wh_1 = 17 + imul(4, this.rh_1) | 0;
   }
   function Companion_18() {
     Companion_instance_18 = this;
-    this.zh_1 = listOf_0([new Version(1, 7, listOf(19), emptyList()), new Version(2, 10, listOf(34), listOf_0([6, 18])), new Version(3, 15, listOf(55), listOf_0([6, 22])), new Version(4, 20, listOf(80), listOf_0([6, 26])), new Version(5, 26, listOf(108), listOf_0([6, 30])), new Version(6, 18, listOf_0([68, 68]), listOf_0([6, 34])), new Version(7, 20, listOf_0([78, 78]), listOf_0([6, 22, 38])), new Version(8, 24, listOf_0([97, 97]), listOf_0([6, 24, 42])), new Version(9, 30, listOf_0([116, 116]), listOf_0([6, 26, 46])), new Version(10, 18, listOf_0([68, 68, 69, 69]), listOf_0([6, 28, 50]))]);
+    this.ai_1 = listOf_0([new Version(1, 7, listOf(19), emptyList()), new Version(2, 10, listOf(34), listOf_0([6, 18])), new Version(3, 15, listOf(55), listOf_0([6, 22])), new Version(4, 20, listOf(80), listOf_0([6, 26])), new Version(5, 26, listOf(108), listOf_0([6, 30])), new Version(6, 18, listOf_0([68, 68]), listOf_0([6, 34])), new Version(7, 20, listOf_0([78, 78]), listOf_0([6, 22, 38])), new Version(8, 24, listOf_0([97, 97]), listOf_0([6, 24, 42])), new Version(9, 30, listOf_0([116, 116]), listOf_0([6, 26, 46])), new Version(10, 18, listOf_0([68, 68, 69, 69]), listOf_0([6, 28, 50]))]);
   }
-  protoOf(Companion_18).ai = function (text) {
+  protoOf(Companion_18).bi = function (text) {
     // Inline function 'kotlin.collections.map' call
     var this_0 = encodeToByteArray(text);
     // Inline function 'kotlin.collections.mapTo' call
@@ -8946,7 +9032,7 @@ globalThis['last-seen'] = function (_) {
       destination.e(tmp$ret$2);
     }
     var bytes = destination;
-    var tmp0 = this.zh_1;
+    var tmp0 = this.ai_1;
     var tmp$ret$3;
     $l$block: {
       // Inline function 'kotlin.collections.firstOrNull' call
@@ -9018,11 +9104,11 @@ globalThis['last-seen'] = function (_) {
   }
   function Qr(size, dark) {
     Companion_getInstance_18();
-    this.wh_1 = size;
-    this.xh_1 = dark;
+    this.xh_1 = size;
+    this.yh_1 = dark;
   }
-  protoOf(Qr).yh = function (col, row) {
-    return this.xh_1[row][col];
+  protoOf(Qr).zh = function (col, row) {
+    return this.yh_1[row][col];
   };
   function along($this, distance) {
     var d = coerceIn(distance, 0.0, $this.a());
@@ -9033,9 +9119,9 @@ globalThis['last-seen'] = function (_) {
     return new Vec(a.lc_1 + (b.lc_1 - a.lc_1) * k, a.mc_1 + (b.mc_1 - a.mc_1) * k);
   }
   function Companion_19() {
-    this.bi_1 = 0.28;
+    this.ci_1 = 0.28;
   }
-  protoOf(Companion_19).ci = function (a, b, c) {
+  protoOf(Companion_19).di = function (a, b, c) {
     return (c.qc_1 - b.qc_1 | 0) === (b.qc_1 - a.qc_1 | 0) && (c.rc_1 - b.rc_1 | 0) === (b.rc_1 - a.rc_1 | 0);
   };
   var Companion_instance_19;
@@ -9077,7 +9163,7 @@ globalThis['last-seen'] = function (_) {
           inductionVariable = inductionVariable + 1 | 0;
           var i = element;
           var t = i / this.vf_1;
-          if (t > from && t < to && !Companion_instance_19.ci(this.uf_1.n(i - 1 | 0), this.uf_1.n(i), this.uf_1.n(i + 1 | 0))) {
+          if (t > from && t < to && !Companion_instance_19.di(this.uf_1.n(i - 1 | 0), this.uf_1.n(i), this.uf_1.n(i + 1 | 0))) {
             count = count + 1 | 0;
             checkCountOverflow(count);
           }
@@ -9168,7 +9254,7 @@ globalThis['last-seen'] = function (_) {
     this.ef_1 = routes;
     this.ff_1 = noises;
   }
-  protoOf(Read).di = function () {
+  protoOf(Read).ei = function () {
     // Inline function 'kotlin.collections.map' call
     var this_0 = this.ef_1;
     // Inline function 'kotlin.collections.mapTo' call
@@ -9183,9 +9269,9 @@ globalThis['last-seen'] = function (_) {
   };
   function walk($this, kind, arena, rng) {
     var steps = numberToInt(kind.tf() * kind.qf_1) + 3 | 0;
-    var cells = mutableListOf([rng.ei(arena.ed_1)]);
+    var cells = mutableListOf([rng.fi(arena.ed_1)]);
     // Inline function 'kotlin.collections.plusAssign' call
-    var element = rng.ei(arena.nd(cells.n(0)));
+    var element = rng.fi(arena.nd(cells.n(0)));
     cells.e(element);
     var flipAt = kind.equals(ReadKind_FAKE_getInstance()) ? numberToInt((kind.of_1 + kind.pf_1 * 0.2) * kind.qf_1) + 1 | 0 : -1;
     while (cells.j() <= steps) {
@@ -9204,7 +9290,7 @@ globalThis['last-seen'] = function (_) {
       }
       var ahead = destination;
       // Inline function 'kotlin.collections.plusAssign' call
-      var element_1 = (cells.j() - 1 | 0) === flipAt || ahead.o() ? before : rng.ei(ahead);
+      var element_1 = (cells.j() - 1 | 0) === flipAt || ahead.o() ? before : rng.fi(ahead);
       cells.e(element_1);
     }
     return new Route(cells, kind.qf_1);
@@ -9222,15 +9308,15 @@ globalThis['last-seen'] = function (_) {
     var tmp1_elvis_lhs = tmp;
     var lastNoise = tmp1_elvis_lhs == null ? kind.of_1 : tmp1_elvis_lhs;
     var late = route.xf(lastNoise, kind.tf());
+    if (late > 0)
+      return false;
     switch (kind.r1_1) {
       case 0:
-        return turns === 0;
+        return true;
       case 1:
-        return (1 <= turns ? turns <= 2 : false) && late === 0;
-      case 3:
-        return late <= 1;
+        return 1 <= turns ? turns <= 2 : false;
       default:
-        return late <= 1 && turns <= 3;
+        return turns <= 3;
     }
   }
   function ReadFactory() {
@@ -9241,7 +9327,7 @@ globalThis['last-seen'] = function (_) {
   }
   protoOf(ReadFactory).eg = function (seed) {
     var rng = new Rng(seed);
-    var first = rng.fi(Companion_getInstance_13().ld_1.j());
+    var first = rng.gi(Companion_getInstance_13().ld_1.j());
     // Inline function 'kotlin.collections.mapIndexed' call
     var this_0 = get_entries();
     // Inline function 'kotlin.collections.mapIndexedTo' call
@@ -9253,12 +9339,12 @@ globalThis['last-seen'] = function (_) {
       var _unary__edvuaz = index;
       index = _unary__edvuaz + 1 | 0;
       var i = checkIndexOverflow(_unary__edvuaz);
-      var tmp$ret$2 = ReadFactory_instance.gi(item, Companion_getInstance_13().ld_1.n((first + i | 0) % Companion_getInstance_13().ld_1.j() | 0), rng);
+      var tmp$ret$2 = ReadFactory_instance.hi(item, Companion_getInstance_13().ld_1.n((first + i | 0) % Companion_getInstance_13().ld_1.j() | 0), rng);
       destination.e(tmp$ret$2);
     }
     return destination;
   };
-  protoOf(ReadFactory).gi = function (kind, arena, rng) {
+  protoOf(ReadFactory).hi = function (kind, arena, rng) {
     // Inline function 'kotlin.collections.mutableListOf' call
     var routes = ArrayList_init_$Create$();
     // Inline function 'kotlin.repeat' call
@@ -9337,7 +9423,7 @@ globalThis['last-seen'] = function (_) {
         var item_0 = _iterator__ex2g4s_1.i();
         var time = kind.of_1 + kind.pf_1 * item_0;
         var p = item.wf(time);
-        var centre = new Vec(p.lc_1 + rng.hi(-0.45, 0.45), p.mc_1 + rng.hi(-0.45, 0.45));
+        var centre = new Vec(p.lc_1 + rng.ii(-0.45, 0.45), p.mc_1 + rng.ii(-0.45, 0.45));
         var tmp$ret$13 = new Noise(time, centre, 1.0);
         destination_0.e(tmp$ret$13);
       }
@@ -9383,14 +9469,14 @@ globalThis['last-seen'] = function (_) {
   protoOf(Rng).bf = function () {
     return toNumber(bitwiseAnd(fromInt(this.g8()), new Long(-1, 0))) / 4.294967296E9;
   };
-  protoOf(Rng).fi = function (bound) {
+  protoOf(Rng).gi = function (bound) {
     return numberToInt(this.bf() * bound);
   };
-  protoOf(Rng).hi = function (low, high) {
+  protoOf(Rng).ii = function (low, high) {
     return low + (high - low) * this.bf();
   };
-  protoOf(Rng).ei = function (items) {
-    return items.n(this.fi(items.j()));
+  protoOf(Rng).fi = function (items) {
+    return items.n(this.gi(items.j()));
   };
   protoOf(Rng).yf = function () {
     var sum = 0.0;
@@ -9429,22 +9515,22 @@ globalThis['last-seen'] = function (_) {
     return true;
   };
   function CallResult(call, answer, miss, points) {
-    this.ii_1 = call;
-    this.ji_1 = answer;
-    this.ki_1 = miss;
-    this.li_1 = points;
+    this.ji_1 = call;
+    this.ki_1 = answer;
+    this.li_1 = miss;
+    this.mi_1 = points;
   }
-  protoOf(CallResult).mi = function () {
-    return !(this.ki_1 == null) && this.ki_1 <= 0.5;
+  protoOf(CallResult).ni = function () {
+    return !(this.li_1 == null) && this.li_1 <= 0.5;
   };
   protoOf(CallResult).toString = function () {
-    return 'CallResult(call=' + toString_0(this.ii_1) + ', answer=' + this.ji_1.toString() + ', miss=' + this.ki_1 + ', points=' + this.li_1 + ')';
+    return 'CallResult(call=' + toString_0(this.ji_1) + ', answer=' + this.ki_1.toString() + ', miss=' + this.li_1 + ', points=' + this.mi_1 + ')';
   };
   protoOf(CallResult).hashCode = function () {
-    var result = this.ii_1 == null ? 0 : this.ii_1.hashCode();
-    result = imul(result, 31) + this.ji_1.hashCode() | 0;
-    result = imul(result, 31) + (this.ki_1 == null ? 0 : getNumberHashCode(this.ki_1)) | 0;
-    result = imul(result, 31) + this.li_1 | 0;
+    var result = this.ji_1 == null ? 0 : this.ji_1.hashCode();
+    result = imul(result, 31) + this.ki_1.hashCode() | 0;
+    result = imul(result, 31) + (this.li_1 == null ? 0 : getNumberHashCode(this.li_1)) | 0;
+    result = imul(result, 31) + this.mi_1 | 0;
     return result;
   };
   protoOf(CallResult).equals = function (other) {
@@ -9452,13 +9538,13 @@ globalThis['last-seen'] = function (_) {
       return true;
     if (!(other instanceof CallResult))
       return false;
-    if (!equals(this.ii_1, other.ii_1))
+    if (!equals(this.ji_1, other.ji_1))
       return false;
-    if (!this.ji_1.equals(other.ji_1))
+    if (!this.ki_1.equals(other.ki_1))
       return false;
-    if (!equals(this.ki_1, other.ki_1))
+    if (!equals(this.li_1, other.li_1))
       return false;
-    if (!(this.li_1 === other.li_1))
+    if (!(this.mi_1 === other.mi_1))
       return false;
     return true;
   };
@@ -9473,11 +9559,11 @@ globalThis['last-seen'] = function (_) {
     while (_iterator__ex2g4s.h()) {
       var element = _iterator__ex2g4s.i();
       var tmp = sum;
-      sum = tmp + element.li_1 | 0;
+      sum = tmp + element.mi_1 | 0;
     }
     return sum;
   };
-  protoOf(ReadResult).ni = function () {
+  protoOf(ReadResult).ih = function () {
     // Inline function 'kotlin.collections.mapNotNull' call
     var tmp0 = this.hg_1;
     // Inline function 'kotlin.collections.mapNotNullTo' call
@@ -9486,7 +9572,7 @@ globalThis['last-seen'] = function (_) {
     var _iterator__ex2g4s = tmp0.g();
     while (_iterator__ex2g4s.h()) {
       var element = _iterator__ex2g4s.i();
-      var tmp0_safe_receiver = element.ki_1;
+      var tmp0_safe_receiver = element.li_1;
       if (tmp0_safe_receiver == null)
         null;
       else {
@@ -9581,7 +9667,7 @@ globalThis['last-seen'] = function (_) {
     while (_iterator__ex2g4s.h()) {
       var element = _iterator__ex2g4s.i();
       var tmp = sum;
-      sum = tmp + element.li_1 | 0;
+      sum = tmp + element.mi_1 | 0;
     }
     var tmp_0 = sum;
     // Inline function 'kotlin.collections.sumOf' call
@@ -9590,7 +9676,7 @@ globalThis['last-seen'] = function (_) {
     while (_iterator__ex2g4s_0.h()) {
       var element_0 = _iterator__ex2g4s_0.i();
       var tmp_1 = sum_0;
-      sum_0 = tmp_1 + element_0.li_1 | 0;
+      sum_0 = tmp_1 + element_0.mi_1 | 0;
     }
     var tmp$ret$4 = sum_0;
     return compareValues(tmp_0, tmp$ret$4);
@@ -9609,7 +9695,7 @@ globalThis['last-seen'] = function (_) {
         while (_iterator__ex2g4s.h()) {
           var element = _iterator__ex2g4s.i();
           var tmp_0 = sum;
-          var tmp0_elvis_lhs = element.ki_1;
+          var tmp0_elvis_lhs = element.li_1;
           sum = tmp_0 + (tmp0_elvis_lhs == null ? 0.0 : tmp0_elvis_lhs);
         }
         var tmp_1 = -sum;
@@ -9619,7 +9705,7 @@ globalThis['last-seen'] = function (_) {
         while (_iterator__ex2g4s_0.h()) {
           var element_0 = _iterator__ex2g4s_0.i();
           var tmp_2 = sum_0;
-          var tmp0_elvis_lhs_0 = element_0.ki_1;
+          var tmp0_elvis_lhs_0 = element_0.li_1;
           sum_0 = tmp_2 + (tmp0_elvis_lhs_0 == null ? 0.0 : tmp0_elvis_lhs_0);
         }
         var tmp$ret$4 = -sum_0;
@@ -9654,7 +9740,7 @@ globalThis['last-seen'] = function (_) {
     return k * (0.4 + 0.6 * k);
   };
   protoOf(Score).fg = function (read, calls) {
-    var answers = read.di();
+    var answers = read.ei();
     var each = 1000.0 * read.cf_1.sf_1 / answers.j();
     // Inline function 'kotlin.collections.map' call
     var this_0 = permutations(this, toList(get_indices_0(answers)));
@@ -9751,7 +9837,7 @@ globalThis['last-seen'] = function (_) {
     var tmp_0 = this.wi_1;
     var tmp_1 = this.dj();
     var tmp0_elvis_lhs = this.bj_1.je(now());
-    return tmp.ph(scores, tmp_0, tmp_1, tmp0_elvis_lhs == null ? 45.0 : tmp0_elvis_lhs);
+    return tmp.qh(scores, tmp_0, tmp_1, tmp0_elvis_lhs == null ? 45.0 : tmp0_elvis_lhs);
   };
   protoOf(Booth).gj = function (entry) {
     this.bj_1.fe(entry);
@@ -9838,6 +9924,10 @@ globalThis['last-seen'] = function (_) {
       tmp = tmp0_elvis_lhs;
     }
     return tmp;
+  }
+  function today() {
+    // Inline function 'kotlin.js.unsafeCast' call
+    return (new Date()).setHours(0, 0, 0, 0);
   }
   function now() {
     // Inline function 'kotlin.js.unsafeCast' call
@@ -10081,7 +10171,7 @@ globalThis['last-seen'] = function (_) {
     // Inline function 'kotlin.js.asDynamic' call
     var tmp$ret$0 = next.q1_1.toLowerCase();
     tmp.setAttribute('data-screen', replace_0(tmp$ret$0, _Char___init__impl__6a9atx(95), _Char___init__impl__6a9atx(45)));
-    document.body.setAttribute('data-seats', $this.zj_1.og_1.j().toString());
+    document.body.setAttribute('data-seats', $this.zj_1.ng_1.j().toString());
   }
   function attract($this) {
     newDemo($this);
@@ -10093,7 +10183,7 @@ globalThis['last-seen'] = function (_) {
     $this.zj_1 = new Match(Default_getInstance().g8());
     $this.ak_1 = new Demo($this.zj_1);
     var tmp = $this.zj_1;
-    tmp.sg_1 = App$newDemo$lambda;
+    tmp.rg_1 = App$newDemo$lambda;
   }
   function paintAttract($this) {
     byId('event').textContent = $this.vj_1.ui_1;
@@ -10113,10 +10203,10 @@ globalThis['last-seen'] = function (_) {
     if (!(c == null)) {
       byId('dare').textContent = c.se_1 + ' scored ' + grouped(c.re_1) + ' on five reads. Same five for you.';
     }
-    board(byId('board'), $this.vj_1.bj_1.ge(8));
+    board(byId('board'), $this.vj_1.bj_1.ge(8, today()));
     var tmp_1 = byId('board-empty');
     // Inline function 'kotlin.collections.isNotEmpty' call
-    tmp_1.hidden = !$this.vj_1.bj_1.ee_1.o();
+    tmp_1.hidden = !$this.vj_1.bj_1.ge(1, today()).o();
     byId('storage').hidden = $this.vj_1.cj_1;
   }
   function begin($this, seats) {
@@ -10132,7 +10222,7 @@ globalThis['last-seen'] = function (_) {
     }
     tmp.zj_1 = new Match(tmp_0, seats);
     var tmp_1 = $this.zj_1;
-    tmp_1.sg_1 = App$phaseChanged$ref($this);
+    tmp_1.rg_1 = App$phaseChanged$ref($this);
     $this.gk_1 = seats === 1 ? $this.vj_1.fj() : null;
     fill($this.hk_1, null);
     $this.ik_1.i2();
@@ -10169,7 +10259,7 @@ globalThis['last-seen'] = function (_) {
     phaseChanged($this, Phase_READY_getInstance());
   }
   function phaseChanged($this, phase) {
-    var kind = $this.zj_1.tg().cf_1;
+    var kind = $this.zj_1.sg().cf_1;
     var tmp = document.body;
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -10177,9 +10267,11 @@ globalThis['last-seen'] = function (_) {
     tmp.setAttribute('data-phase', tmp$ret$0);
     switch (phase.r1_1) {
       case 0:
+        if ($this.zj_1.hh())
+          return attract($this);
         $this.lk_1 = 0;
         $this.mk_1 = 0;
-        byId('read-number').textContent = 'Read ' + ($this.zj_1.pg_1 + 1 | 0) + ' of ' + $this.zj_1.ng_1.j() + ', ' + $this.zj_1.tg().df_1.bd_1;
+        byId('read-number').textContent = 'Read ' + ($this.zj_1.og_1 + 1 | 0) + ' of ' + $this.zj_1.mg_1.j() + ', ' + $this.zj_1.sg().df_1.bd_1;
         byId('read-title').textContent = kind.lf_1;
         byId('read-hint').textContent = kind.mf_1;
         // Inline function 'kotlin.collections.forEachIndexed' call
@@ -10191,7 +10283,7 @@ globalThis['last-seen'] = function (_) {
           var _unary__edvuaz = index;
           index = _unary__edvuaz + 1 | 0;
           var i = checkIndexOverflow(_unary__edvuaz);
-          byId('pip-' + i).className = i < $this.zj_1.pg_1 ? 'done' : i === $this.zj_1.pg_1 ? 'now' : '';
+          byId('pip-' + i).className = i < $this.zj_1.og_1 ? 'done' : i === $this.zj_1.og_1 ? 'now' : '';
         }
 
         cue($this, 'Find ' + (kind.nf_1 === 1 ? 'the runner' : 'the runners'));
@@ -10222,7 +10314,7 @@ globalThis['last-seen'] = function (_) {
         $this.uj_1.wk();
         // Inline function 'kotlin.collections.maxOf' call
 
-        var iterator = $this.zj_1.og_1.g();
+        var iterator = $this.zj_1.ng_1.g();
         if (!iterator.h())
           throw NoSuchElementException_init_$Create$();
         var it_0 = iterator.i();
@@ -10249,9 +10341,9 @@ globalThis['last-seen'] = function (_) {
     }
   }
   function verdictLine($this) {
-    if ($this.zj_1.og_1.j() === 2) {
+    if ($this.zj_1.ng_1.j() === 2) {
       // Inline function 'kotlin.collections.map' call
-      var this_0 = $this.zj_1.og_1;
+      var this_0 = $this.zj_1.ng_1;
       // Inline function 'kotlin.collections.mapTo' call
       var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
       var _iterator__ex2g4s = this_0.g();
@@ -10266,8 +10358,8 @@ globalThis['last-seen'] = function (_) {
       var b = destination.n(1);
       return a === b ? 'Dead heat' : a > b ? 'Blue takes it' : 'Yellow takes it';
     }
-    var r = last($this.zj_1.og_1.n(0).kg_1);
-    if (r.ni() == null)
+    var r = last($this.zj_1.ng_1.n(0).kg_1);
+    if (r.ih() == null)
       return 'No call';
     var tmp;
     var tmp0 = r.hg_1;
@@ -10287,7 +10379,7 @@ globalThis['last-seen'] = function (_) {
       var _iterator__ex2g4s_0 = tmp0.g();
       while (_iterator__ex2g4s_0.h()) {
         var element = _iterator__ex2g4s_0.i();
-        if (!element.mi()) {
+        if (!element.ni()) {
           tmp$ret$5 = false;
           break $l$block_0;
         }
@@ -10313,9 +10405,9 @@ globalThis['last-seen'] = function (_) {
     byId('cue').textContent = text;
   }
   function finish($this) {
-    if ($this.zj_1.og_1.j() === 2) {
+    if ($this.zj_1.ng_1.j() === 2) {
       // Inline function 'kotlin.collections.map' call
-      var this_0 = $this.zj_1.og_1;
+      var this_0 = $this.zj_1.ng_1;
       // Inline function 'kotlin.collections.mapTo' call
       var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
       var _iterator__ex2g4s = this_0.g();
@@ -10337,7 +10429,7 @@ globalThis['last-seen'] = function (_) {
       return Unit_instance;
     }
     var goal = $this.gk_1;
-    var won = !(goal == null) && $this.zj_1.og_1.n(0).tf() >= goal && $this.vj_1.wi_1 > 0;
+    var won = !(goal == null) && $this.zj_1.ng_1.n(0).tf() >= goal && $this.vj_1.wi_1 > 0;
     if (won) {
       var _receiver__tnumb7 = $this.vj_1;
       _receiver__tnumb7.wi_1 = _receiver__tnumb7.wi_1 - 1 | 0;
@@ -10367,7 +10459,7 @@ globalThis['last-seen'] = function (_) {
       case 0:
         $this.zj_1.ch(dt);
         $this.ak_1.gl();
-        if ($this.zj_1.qg_1.equals(Phase_DONE_getInstance())) {
+        if ($this.zj_1.pg_1.equals(Phase_DONE_getInstance())) {
           newDemo($this);
         }
 
@@ -10398,8 +10490,8 @@ globalThis['last-seen'] = function (_) {
     gamepadButtons($this);
   }
   function listen($this) {
-    var read = $this.zj_1.tg();
-    if ($this.zj_1.qg_1.equals(Phase_WATCH_getInstance())) {
+    var read = $this.zj_1.sg();
+    if ($this.zj_1.pg_1.equals(Phase_WATCH_getInstance())) {
       var steps = numberToInt($this.zj_1.ah() * read.cf_1.qf_1 * 2);
       if (steps > $this.lk_1) {
         $this.lk_1 = steps;
@@ -10411,7 +10503,7 @@ globalThis['last-seen'] = function (_) {
         }
       }
     }
-    if ($this.zj_1.qg_1.equals(Phase_DARK_getInstance())) {
+    if ($this.zj_1.pg_1.equals(Phase_DARK_getInstance())) {
       // Inline function 'kotlin.collections.filter' call
       var tmp0 = flatten(read.ff_1);
       // Inline function 'kotlin.collections.filterTo' call
@@ -10453,11 +10545,11 @@ globalThis['last-seen'] = function (_) {
       var _unary__edvuaz = index;
       index = _unary__edvuaz + 1 | 0;
       var i = checkIndexOverflow(_unary__edvuaz);
-      var tmp0_safe_receiver = getOrNull_0($this.zj_1.og_1, i);
+      var tmp0_safe_receiver = getOrNull_0($this.zj_1.ng_1, i);
       var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.tf();
       var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver;
       var total = tmp2_elvis_lhs == null ? 0.0 : tmp2_elvis_lhs;
-      var wait = $this.zj_1.qg_1.equals(Phase_REVEAL_getInstance()) && $this.zj_1.rg_1 < 0.6;
+      var wait = $this.zj_1.pg_1.equals(Phase_REVEAL_getInstance()) && $this.zj_1.qg_1 < 0.6;
       var tmp_0;
       if (wait) {
         tmp_0 = item;
@@ -10474,10 +10566,10 @@ globalThis['last-seen'] = function (_) {
     byId('score').textContent = grouped(numberToInt($this.nk_1.n(0) + 0.5));
     byId('score-a').textContent = grouped(numberToInt($this.nk_1.n(0) + 0.5));
     byId('score-b').textContent = grouped(numberToInt($this.nk_1.n(1) + 0.5));
-    byId('nerve').style.setProperty('--left', '' + ($this.zj_1.qg_1.equals(Phase_DARK_getInstance()) ? $this.zj_1.bh() : 0.0));
+    byId('nerve').style.setProperty('--left', '' + ($this.zj_1.pg_1.equals(Phase_DARK_getInstance()) ? $this.zj_1.bh() : 0.0));
   }
   function views($this) {
-    var ids = $this.yj_1.equals(Screen_PLAY_getInstance()) && $this.zj_1.og_1.j() === 2 ? listOf_0(['slot-a', 'slot-b']) : listOf('slot');
+    var ids = $this.yj_1.equals(Screen_PLAY_getInstance()) && $this.zj_1.ng_1.j() === 2 ? listOf_0(['slot-a', 'slot-b']) : listOf('slot');
     // Inline function 'kotlin.collections.mapIndexed' call
     // Inline function 'kotlin.collections.mapIndexedTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(ids, 10));
@@ -10512,7 +10604,7 @@ globalThis['last-seen'] = function (_) {
     $this.sj_1.clearRect(0.0, 0.0, window.innerWidth, window.innerHeight);
     if ($this.yj_1.equals(Screen_RESULT_getInstance()) || $this.yj_1.equals(Screen_DUEL_RESULT_getInstance()))
       return Unit_instance;
-    var goal = $this.zj_1.qg_1.equals(Phase_DARK_getInstance()) ? 0.0 : 1.0;
+    var goal = $this.zj_1.pg_1.equals(Phase_DARK_getInstance()) ? 0.0 : 1.0;
     $this.ck_1 = $this.ck_1 + coerceIn(goal - $this.ck_1, -dt / 0.3, dt / 0.4);
     document.body.style.setProperty('--light', '' + $this.ck_1);
     // Inline function 'kotlin.collections.forEachIndexed' call
@@ -10562,7 +10654,7 @@ globalThis['last-seen'] = function (_) {
 
         var element = e.code;
         tmp0.e(element);
-        var seat = $this.zj_1.og_1.j() === 2 && e.code === 'Space' ? 1 : 0;
+        var seat = $this.zj_1.ng_1.j() === 2 && e.code === 'Space' ? 1 : 0;
         if (!e.repeat && setOf_0(['Space', 'Enter']).i1(e.code)) {
           commit($this, seat);
         }
@@ -10599,14 +10691,13 @@ globalThis['last-seen'] = function (_) {
       tmp = tmp0_elvis_lhs;
     }
     var at = tmp;
-    if ($this.zj_1.dh(seat, at)) {
-      $this.zj_1.hh(seat);
+    if (!($this.zj_1.dh(seat, at) === -1)) {
       $this.uj_1.ql();
     }
   }
   function moveCursors($this, dt) {
     var inductionVariable = 0;
-    var last = $this.zj_1.og_1.j() - 1 | 0;
+    var last = $this.zj_1.ng_1.j() - 1 | 0;
     if (inductionVariable <= last)
       $l$loop: do {
         var seat = inductionVariable;
@@ -10673,7 +10764,7 @@ globalThis['last-seen'] = function (_) {
         if (down.n(i) && !$this.kk_1.n(i)) {
           $this.fk_1 = 0.0;
           if ($this.yj_1.equals(Screen_PLAY_getInstance())) {
-            if (i < $this.zj_1.og_1.j()) {
+            if (i < $this.zj_1.ng_1.j()) {
               commit($this, i);
             }
           } else {
@@ -10842,12 +10933,14 @@ globalThis['last-seen'] = function (_) {
         return Unit_instance;
       }
       this$0.hk_1[seat] = null;
+      var held = this$0.zj_1.dh(seat, views_0.n(seat).bm(e.clientX, e.clientY, this$0.zj_1.sg().df_1));
       var tmp_1;
-      if (this$0.zj_1.dh(seat, views_0.n(seat).bm(e.clientX, e.clientY, this$0.zj_1.tg().df_1))) {
+      if (!(held === -1)) {
         var tmp0 = this$0.ik_1;
+        var tmp2 = e.pointerId;
         // Inline function 'kotlin.collections.set' call
-        var key = e.pointerId;
-        tmp0.h3(key, seat);
+        var value = to(seat, held);
+        tmp0.h3(tmp2, value);
         this$0.rj_1.setPointerCapture(e.pointerId);
         this$0.uj_1.ql();
         tmp_1 = Unit_instance;
@@ -10864,20 +10957,16 @@ globalThis['last-seen'] = function (_) {
       } else {
         tmp = tmp0_elvis_lhs;
       }
-      var seat = tmp;
-      this$0.zj_1.gh(seat, views(this$0).n(seat).bm(e.clientX, e.clientY, this$0.zj_1.tg().df_1));
+      var _destruct__k2r9zo = tmp;
+      var seat = _destruct__k2r9zo.vb();
+      var held = _destruct__k2r9zo.wb();
+      this$0.zj_1.gh(seat, held, views(this$0).n(seat).bm(e.clientX, e.clientY, this$0.zj_1.sg().df_1));
       return Unit_instance;
     };
   }
   function App$input$lambda_1(this$0) {
     return function (e) {
-      var tmp0_safe_receiver = this$0.ik_1.i3(e.pointerId);
-      if (tmp0_safe_receiver == null)
-        null;
-      else {
-        // Inline function 'kotlin.let' call
-        this$0.zj_1.hh(tmp0_safe_receiver);
-      }
+      this$0.ik_1.i3(e.pointerId);
       return Unit_instance;
     };
   }
@@ -10980,23 +11069,80 @@ globalThis['last-seen'] = function (_) {
   };
   function Demo(match) {
     this.el_1 = match;
-    this.fl_1 = new Rng(this.el_1.mg_1 ^ 24301);
+    this.fl_1 = new Rng(this.el_1.lg_1 ^ 24301);
   }
   protoOf(Demo).gl = function () {
-    if (!this.el_1.qg_1.equals(Phase_DARK_getInstance()))
+    if (!this.el_1.pg_1.equals(Phase_DARK_getInstance()))
       return Unit_instance;
-    var calls = this.el_1.og_1.n(0).jg_1;
+    var calls = this.el_1.ng_1.n(0).jg_1;
     var due = 0.75 - calls.j() * 0.17;
-    if (calls.j() < this.el_1.tg().cf_1.nf_1 && this.el_1.bh() < due) {
-      var answer = this.el_1.tg().di().n(calls.j());
+    if (calls.j() < this.el_1.sg().cf_1.nf_1 && this.el_1.bh() < due) {
+      var answer = this.el_1.sg().ei().n(calls.j());
       this.el_1.dh(0, answer.nc(new Vec(this.fl_1.yf() * 0.55, this.fl_1.yf() * 0.55)));
-      this.el_1.hh(0);
     }
   };
+  function distance($this, read) {
+    // Inline function 'kotlin.collections.mapNotNull' call
+    var tmp0 = read.hg_1;
+    // Inline function 'kotlin.collections.mapNotNullTo' call
+    var destination = ArrayList_init_$Create$();
+    // Inline function 'kotlin.collections.forEach' call
+    var _iterator__ex2g4s = tmp0.g();
+    while (_iterator__ex2g4s.h()) {
+      var element = _iterator__ex2g4s.i();
+      var tmp0_safe_receiver = element.li_1;
+      if (tmp0_safe_receiver == null)
+        null;
+      else {
+        // Inline function 'kotlin.let' call
+        destination.e(tmp0_safe_receiver);
+      }
+    }
+    var misses = destination;
+    var tmp;
+    if (misses.o()) {
+      tmp = 'No call';
+    } else {
+      if (misses.j() < read.hg_1.j()) {
+        tmp = '' + (read.hg_1.j() - misses.j() | 0) + ' not called';
+      } else {
+        var tmp0_0 = read.hg_1;
+        var tmp$ret$7;
+        $l$block_0: {
+          // Inline function 'kotlin.collections.all' call
+          var tmp_0;
+          if (isInterface(tmp0_0, Collection)) {
+            tmp_0 = tmp0_0.o();
+          } else {
+            tmp_0 = false;
+          }
+          if (tmp_0) {
+            tmp$ret$7 = true;
+            break $l$block_0;
+          }
+          var _iterator__ex2g4s_0 = tmp0_0.g();
+          while (_iterator__ex2g4s_0.h()) {
+            var element_0 = _iterator__ex2g4s_0.i();
+            if (!element_0.ni()) {
+              tmp$ret$7 = false;
+              break $l$block_0;
+            }
+          }
+          tmp$ret$7 = true;
+        }
+        if (tmp$ret$7) {
+          tmp = 'Dead on';
+        } else {
+          tmp = oneDecimal(average(misses)) + ' steps off';
+        }
+      }
+    }
+    return tmp;
+  }
   function rank($this, total) {
-    var place = $this.zk_1.bj_1.he(total);
-    var beats = $this.zk_1.bj_1.ie(total);
-    return place <= 8 ? 'Number ' + place + ' today' : !(beats == null) ? 'Better than ' + beats + '% of players' : 'Number ' + place + ' today';
+    var place = $this.zk_1.bj_1.he(total, today());
+    var beats = $this.zk_1.bj_1.ie(total, today());
+    return place <= 8 ? 'Number ' + place + ' today' : !(beats == null) ? 'Better than ' + beats + '% of players today' : 'Number ' + place + ' today';
   }
   function turn($this, i, by) {
     $this.al_1[i] = Char__plus_impl_qi7pgj(_Char___init__impl__6a9atx(65), ((Char__minus_impl_a2frrh($this.al_1[i], _Char___init__impl__6a9atx(65)) + by | 0) + 26 | 0) % 26 | 0);
@@ -11053,7 +11199,7 @@ globalThis['last-seen'] = function (_) {
     var url = substringBefore(base, _Char___init__impl__6a9atx(35)) + '#' + (new Challenge(entry.wd_1, entry.ud_1, name($this))).yd();
     var tmp_2;
     try {
-      tmp_2 = Companion_getInstance_18().ai(url);
+      tmp_2 = Companion_getInstance_18().bi(url);
     } catch ($p) {
       var tmp_3;
       if ($p instanceof IllegalArgumentException) {
@@ -11068,7 +11214,7 @@ globalThis['last-seen'] = function (_) {
     var box = byId('qr');
     var scale = 8;
     var quiet = 4;
-    box.width = imul(drawn.wh_1 + imul(quiet, 2) | 0, scale);
+    box.width = imul(drawn.xh_1 + imul(quiet, 2) | 0, scale);
     box.height = box.width;
     box.setAttribute('data-url', url);
     var q = box.getContext('2d');
@@ -11076,18 +11222,18 @@ globalThis['last-seen'] = function (_) {
     q.fillRect(0.0, 0.0, box.width, box.height);
     q.fillStyle = '#17131f';
     var inductionVariable_0 = 0;
-    var last_0 = drawn.wh_1;
+    var last_0 = drawn.xh_1;
     if (inductionVariable_0 < last_0)
       do {
         var r = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
         var inductionVariable_1 = 0;
-        var last_1 = drawn.wh_1;
+        var last_1 = drawn.xh_1;
         if (inductionVariable_1 < last_1)
           do {
             var c = inductionVariable_1;
             inductionVariable_1 = inductionVariable_1 + 1 | 0;
-            if (drawn.yh(c, r)) {
+            if (drawn.zh(c, r)) {
               q.fillRect((c + quiet | 0) * scale, (r + quiet | 0) * scale, scale, scale);
             }
           }
@@ -11152,8 +11298,8 @@ globalThis['last-seen'] = function (_) {
     tmp_2.addEventListener('click', ResultScreen$wire$lambda_2(this, done));
   };
   protoOf(ResultScreen).dl = function (match, goal, won, challenge) {
-    var total = match.og_1.n(0).tf();
-    this.bl_1 = new Entry_0('AAA', total, now(), match.mg_1, won);
+    var total = match.ng_1.n(0).tf();
+    this.bl_1 = new Entry_0('AAA', total, now(), match.lg_1, won);
     fill_0(this.al_1, _Char___init__impl__6a9atx(65));
     this.cl_1 = 0;
     byId('total').textContent = grouped(total);
@@ -11163,7 +11309,7 @@ globalThis['last-seen'] = function (_) {
     document.body.classList.toggle('won', won);
     var list = byId('reads');
     list.replaceChildren();
-    var _iterator__ex2g4s = match.og_1.n(0).kg_1.g();
+    var _iterator__ex2g4s = match.ng_1.n(0).kg_1.g();
     while (_iterator__ex2g4s.h()) {
       var r = _iterator__ex2g4s.i();
       var row = document.createElement('li');
@@ -11175,16 +11321,7 @@ globalThis['last-seen'] = function (_) {
       var tmp$ret$0 = Math.min(1.0, b);
       tmp.setProperty('--fill', '' + tmp$ret$0);
       row.append(bar);
-      var tmp0_safe_receiver = r.ni();
-      var tmp_0;
-      if (tmp0_safe_receiver == null) {
-        tmp_0 = null;
-      } else {
-        // Inline function 'kotlin.let' call
-        tmp_0 = tmp0_safe_receiver <= 0.5 ? 'Dead on' : oneDecimal(tmp0_safe_receiver) + ' steps off';
-      }
-      var tmp1_elvis_lhs = tmp_0;
-      row.append(span('miss', tmp1_elvis_lhs == null ? 'No call' : tmp1_elvis_lhs));
+      row.append(span('miss', distance(this, r)));
       row.append(span('points', grouped(r.ig())));
       list.append(row);
     }
@@ -12032,7 +12169,7 @@ globalThis['last-seen'] = function (_) {
     var _iterator__ex2g4s = result.hg_1.g();
     $l$loop_0: while (_iterator__ex2g4s.h()) {
       var r = _iterator__ex2g4s.i();
-      var tmp0_elvis_lhs = r.ii_1;
+      var tmp0_elvis_lhs = r.ji_1;
       var tmp;
       if (tmp0_elvis_lhs == null) {
         continue $l$loop_0;
@@ -12043,7 +12180,7 @@ globalThis['last-seen'] = function (_) {
       var _destruct__k2r9zo = px($this, call.eh_1.lc_1, call.eh_1.mc_1);
       var x = _destruct__k2r9zo.vb();
       var y = _destruct__k2r9zo.wb();
-      var _destruct__k2r9zo_0 = px($this, r.ji_1.lc_1, r.ji_1.mc_1);
+      var _destruct__k2r9zo_0 = px($this, r.ki_1.lc_1, r.ki_1.mc_1);
       var ax = _destruct__k2r9zo_0.vb();
       var ay = _destruct__k2r9zo_0.wb();
       $this.jl_1.strokeStyle = colour;
@@ -12053,7 +12190,7 @@ globalThis['last-seen'] = function (_) {
       $this.jl_1.stroke();
       if (k <= 0)
         continue $l$loop_0;
-      if (!r.mi()) {
+      if (!r.ni()) {
         $this.jl_1.strokeStyle = '#17131f';
         $this.jl_1.lineWidth = $this.ll_1 * 0.08;
         $this.jl_1.beginPath();
@@ -12063,10 +12200,10 @@ globalThis['last-seen'] = function (_) {
       }
       $this.jl_1.globalAlpha = k;
       var tmp_0;
-      if (r.mi()) {
+      if (r.ni()) {
         tmp_0 = 'DEAD ON';
       } else {
-        var tmp1_elvis_lhs = r.ki_1;
+        var tmp1_elvis_lhs = r.li_1;
         tmp_0 = oneDecimal(tmp1_elvis_lhs == null ? 0.0 : tmp1_elvis_lhs) + ' STEPS';
       }
       tag($this, tmp_0, x, y - $this.ll_1 * 1.05, colour);
@@ -12186,7 +12323,7 @@ globalThis['last-seen'] = function (_) {
   }
   protoOf(Stage).ol = function (view, match, seat, light, clock, cursor, calm) {
     this.kl_1 = view;
-    var read = match.tg();
+    var read = match.sg();
     this.ll_1 = view.yl_1 / read.df_1.dd_1;
     this.ml_1 = read.df_1.dd_1 / 2.0;
     var sway = calm ? 0.0 : 0.5;
@@ -12202,7 +12339,7 @@ globalThis['last-seen'] = function (_) {
     tmp.nl_1 = new Vec(tmp_1, tmp_2 + tmp$ret$1 * sway);
     this.jl_1.save();
     ground(this, read.df_1, light);
-    switch (match.qg_1.r1_1) {
+    switch (match.pg_1.r1_1) {
       case 0:
         // Inline function 'kotlin.collections.forEach' call
 
@@ -12236,12 +12373,12 @@ globalThis['last-seen'] = function (_) {
 
         break;
       default:
-        trails(this, read, match.rg_1);
+        trails(this, read, match.qg_1);
         break;
     }
     blocks(this, read.df_1, light);
-    var calls = match.og_1.n(seat).jg_1;
-    if (match.qg_1.equals(Phase_DARK_getInstance())) {
+    var calls = match.ng_1.n(seat).jg_1;
+    if (match.pg_1.equals(Phase_DARK_getInstance())) {
       rings(this, read, match.ah());
       // Inline function 'kotlin.collections.forEach' call
       var _iterator__ex2g4s_2 = calls.g();
@@ -12254,8 +12391,8 @@ globalThis['last-seen'] = function (_) {
       }
       fuse(this, match.bh(), get_SEAT_COLOURS().n(seat));
     }
-    if (match.qg_1.equals(Phase_REVEAL_getInstance()) || match.qg_1.equals(Phase_DONE_getInstance())) {
-      var t = match.qg_1.equals(Phase_DONE_getInstance()) ? 9.0 : match.rg_1;
+    if (match.pg_1.equals(Phase_REVEAL_getInstance()) || match.pg_1.equals(Phase_DONE_getInstance())) {
+      var t = match.pg_1.equals(Phase_DONE_getInstance()) ? 9.0 : match.qg_1;
       // Inline function 'kotlin.collections.forEach' call
       var _iterator__ex2g4s_3 = read.ef_1.g();
       while (_iterator__ex2g4s_3.h()) {
@@ -12266,7 +12403,7 @@ globalThis['last-seen'] = function (_) {
         var tmp$ret$12 = Math.min(1.0, b);
         runner(this, element_3, tmp_3, tmp$ret$12, clock, true);
       }
-      var tmp1_safe_receiver = lastOrNull(match.og_1.n(seat).kg_1);
+      var tmp1_safe_receiver = lastOrNull(match.ng_1.n(seat).kg_1);
       if (tmp1_safe_receiver == null)
         null;
       else {

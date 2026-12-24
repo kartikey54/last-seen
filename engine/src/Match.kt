@@ -7,7 +7,6 @@ class Seat {
     val calls = mutableListOf<Call>()
     val results = mutableListOf<ReadResult>()
     val total: Int get() = results.sumOf { it.points }
-    internal var held = -1
 }
 
 /**
@@ -61,7 +60,6 @@ class Match(val seed: Int, seats: Int = 1) {
             Phase.DARK -> {
                 for (seat in seats) {
                     seat.results += Score.score(read, seat.calls)
-                    seat.held = -1
                 }
                 Phase.REVEAL
             }
@@ -77,36 +75,40 @@ class Match(val seed: Int, seats: Int = 1) {
         onPhase(phase)
     }
 
-    /** Finger down: picks up a call that is under the finger, else places a new one, else moves the nearest. */
-    fun press(seat: Int, spot: Vec): Boolean {
-        if (phase != Phase.DARK) return false
-        val s = seats[seat]
-        val near = s.calls.indices.minByOrNull { s.calls[it].spot.distanceTo(spot) }
-        s.held = when {
-            near != null && s.calls[near].spot.distanceTo(spot) < GRAB -> near
-            s.calls.size < read.kind.runners -> {
-                s.calls += Call(spot, darkLeft)
-                s.calls.lastIndex
+    /**
+     * Finger down: picks up a call that is under the finger, else places a new one, else moves the nearest.
+     * Returns which call the finger now holds, or -1. Each finger keeps its own, so two can move at once.
+     */
+    fun press(seat: Int, spot: Vec): Int {
+        if (phase != Phase.DARK) return NOTHING
+        val calls = seats[seat].calls
+        val near = calls.indices.minByOrNull { calls[it].spot.distanceTo(spot) }
+        val held = when {
+            near != null && calls[near].spot.distanceTo(spot) < GRAB -> near
+            calls.size < read.kind.runners -> {
+                calls += Call(spot, darkLeft)
+                calls.lastIndex
             }
 
-            else -> near ?: return false
+            else -> near ?: return NOTHING
         }
-        drag(seat, spot)
-        return true
+        drag(seat, held, spot)
+        return held
     }
 
-    fun drag(seat: Int, spot: Vec) {
-        val s = seats[seat]
-        if (phase != Phase.DARK || s.held < 0) return
+    fun drag(seat: Int, held: Int, spot: Vec) {
+        val calls = seats[seat].calls
+        if (phase != Phase.DARK || held !in calls.indices) return
         val limit = read.arena.size.toDouble()
-        s.calls[s.held] = Call(Vec(spot.x.coerceIn(0.0, limit), spot.y.coerceIn(0.0, limit)), darkLeft)
+        calls[held] = Call(Vec(spot.x.coerceIn(0.0, limit), spot.y.coerceIn(0.0, limit)), darkLeft)
     }
 
-    fun release(seat: Int) {
-        seats[seat].held = -1
-    }
+    /** True once two reads have ended with nobody making a call: the visitor has walked away. */
+    val abandoned: Boolean
+        get() = seats.all { seat -> seat.results.size >= 2 && seat.results.all { it.best == null } }
 
     companion object {
+        const val NOTHING = -1
         const val FIRST_READY = 2.0
         const val READY = 1.3
         const val REVEAL = 2.6

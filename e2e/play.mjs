@@ -143,11 +143,12 @@ await Promise.all([
     assert.deepEqual(t.errors, []);
     await t.close();
   }),
-  check("no input at all: zero points, no crash", async () => {
+  check("nobody playing: back to the title after two reads, nothing saved", async () => {
     const t = await open("none", { width: 1280, height: 720 });
     await t.page.locator("#play").click();
-    await t.page.clock.runFor(53000);
-    assert.equal(await number(t.page, "#total"), 0);
+    await t.page.clock.runFor(21000);
+    assert.equal(await t.page.locator("body").getAttribute("data-screen"), "attract");
+    assert.equal(await t.page.locator("#board li").count(), 0);
     assert.deepEqual(t.errors, []);
     await t.close();
   }),
@@ -181,6 +182,21 @@ await Promise.all([
     await t.page.clock.runFor(50000);
     assert.match(await t.page.locator("#duel-title").textContent(), /wins|Dead heat/);
     await t.shot("result");
+    assert.deepEqual(t.errors, []);
+    await t.close();
+  }),
+  check("duel on a portrait kiosk", async () => {
+    const t = await open("kiosk", { width: 1080, height: 1920 });
+    await t.shot("attract");
+    await t.page.locator("#duel").click();
+    await t.page.clock.runFor(5900);
+    await clear(t.page, ["#slot-a", "#slot-b"], ["#cue", "#read-title", "#score-a", "#score-b"]);
+    await tapArena(t.page, "#slot-a", [4, 4]);
+    await tapArena(t.page, "#slot-b", [9, 9], { mirror: true });
+    await t.page.clock.runFor(200);
+    await t.shot("dark");
+    await t.page.clock.runFor(2600);
+    assert.match(await t.page.locator("#cue").textContent(), /takes it|Dead heat/);
     assert.deepEqual(t.errors, []);
     await t.close();
   }),

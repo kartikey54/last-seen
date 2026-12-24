@@ -1,0 +1,46 @@
+The first run in which IDEA could read the whole project, before the fixes. web/src/Planted.kt was a test of the setup.
+43 findings
+
+engine/src/Board.kt:36  ConvertToExplicitBackingFields  Explicit backing fields can be used
+site/style.css:181  CssNonIntegerLengthInPixels  Float px values may render differently on different browsers
+site/style.css:123  CssUnresolvedCustomProperty  Cannot resolve --left custom property
+site/style.css:156  CssUnresolvedCustomProperty  Cannot resolve --fill custom property
+site/style.css:165  CssUnresolvedCustomProperty  Cannot resolve --left custom property
+site/style.css:97  CssUnusedSymbol  Selector points is never used
+site/style.css:106  CssUnusedSymbol  Selector done is never used
+site/style.css:107  CssUnusedSymbol  Selector now is never used
+site/style.css:129  CssUnusedSymbol  Selector slot is never used
+site/style.css:155  CssUnusedSymbol  Selector points is never used
+site/style.css:156  CssUnusedSymbol  Selector bar is never used
+site/style.css:185  CssUnusedSymbol  Selector off is never used
+engine/test/EngineTest.kt:65  DestructuringDeclaration  Use destructuring declaration
+web/src/Stage.kt:152  DestructuringDeclaration  Use destructuring declaration
+web/src/Stage.kt:318  DestructuringDeclaration  Use destructuring declaration
+web/src/Main.kt:533  DestructuringDeclaration  Use destructuring declaration
+engine/src/Rng.kt:6  GrazieInspection  It seems that an article is missing.
+engine/src/Score.kt:35  GrazieStyle  American English does not double '-l-' in suffixes
+web/src/Sound.kt:5  GrazieStyle  American English uses '-iz-' in suffixes
+engine/src/Read.kt:3  GrazieStyle  British roots ending with '-our' usually have '-or' in American English
+web/src/Stage.kt:18  GrazieStyle  British roots ending with '-our' usually have '-or' in American English
+web/src/Stage.kt:204  GrazieStyle  American English uses '-iz-' in suffixes
+site/fonts/OFL.txt:17  GrazieStyle  Long sentences (49 words here) are harder to read, according to the research; consider splitting
+site/fonts/OFL.txt:51  GrazieStyle  Long sentences (42 words here) are harder to read, according to the research; consider splitting
+site/fonts/OFL.txt:72  GrazieStyle  Long sentences (49 words here) are harder to read, according to the research; consider splitting
+site/fonts/OFL.txt:93  GrazieStyle  Long sentences (55 words here) are harder to read, according to the research; consider splitting
+site/index.html:118  HtmlUnknownTarget  Cannot resolve file 'last-seen.js'
+e2e/play.mjs:207  JSCheckFunctionSignatures  Invalid number of arguments, expected 1..2
+e2e/play.mjs:12  JSUnresolvedReference  Unresolved variable or type process
+e2e/play.mjs:14  JSUnresolvedReference  Unresolved variable dirname
+e2e/play.mjs:15  JSUnresolvedReference  Unresolved variable or type process
+e2e/play.mjs:39  JSUnresolvedReference  Unresolved function or method boundingBox()
+e2e/play.mjs:77  JSUnresolvedReference  Unresolved function or method boundingBox()
+e2e/play.mjs:81  JSUnresolvedReference  Unresolved function or method boundingBox()
+e2e/play.mjs:128  JSUnresolvedReference  Unresolved function or method inputValue()
+e2e/play.mjs:129  JSUnresolvedReference  Unresolved function or method inputValue()
+e2e/play.mjs:191  JSUnresolvedReference  Unresolved function or method tap()
+e2e/play.mjs:222  JSUnresolvedReference  Unresolved variable or type process
+e2e/play.mjs:13  NpmUsedModulesInstalled  Module is not installed
+build.sh:12  ShellCheck  Don't use ls | grep. Use a glob or a for loop with a condition to allow non-alphanumeric filenames.
+web/src/Planted.kt:3  SimplifiableCallChain  Call chain on a collection type may be simplified
+web/src/Planted.kt:3  UnusedSymbol  Function "planted" is never used
+web/src/Sound.kt:49  UnusedSymbol  Function "tick" is never used

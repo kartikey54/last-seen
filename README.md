@@ -15,11 +15,11 @@ A real match is long, and it is unkind to beginners. At a booth that means a few
 | Problem | What the game does |
 |---|---|
 | Newcomers will not step up | One action, taught by the idle screen playing itself |
-| The queue stalls | Every match is 52 seconds, however well it goes |
-| People waiting are bored | The queue sees exactly what the player sees, so everyone makes the call out loud |
+| The queue stalls | Every match is 52 seconds, however well it goes, plus a moment to sign the board |
+| People waiting are bored | The queue sees exactly what the player sees, so everyone can make the call too |
 | Prizes run out by noon, or are left over | The prize dial sets the score to beat from prizes left, hours left and how the crowd is really scoring |
-| Visitors leave and forget | A QR code carries the same five reads home, with a score to beat |
-| Venue Wi-Fi and privacy | Runs offline. Stores three letters and a score, and sends nothing |
+| Visitors leave and forget | With a hosted copy, a QR code carries the same five reads home, with a score to beat |
+| Venue Wi-Fi and privacy | Runs offline. Stores three letters, a score and the time of play, and sends nothing |
 
 ## A match
 
@@ -35,7 +35,9 @@ A call is worth more the closer it lands, and up to 25% more the earlier you mak
 
 ![The reveal: how far off each call was](docs/img/reveal.png)
 
-**Duel** puts two players side by side on the same read. The right arena is mirrored, so glancing across does not help.
+**Duel** puts two players side by side on the same read. The right arena is mirrored, so glancing across does not help. On a portrait screen the arenas stack.
+
+![Duel](docs/img/duel.png)
 
 Touch, mouse, keyboard and gamepad all work. On a keyboard, arrows move and Space or Enter calls. In a duel it is arrows and Enter against WASD and Space.
 
@@ -43,15 +45,17 @@ Touch, mouse, keyboard and gamepad all work. On a keyboard, arrows move and Spac
 
 Hold the event name for a second and a half, or press **H**. Set the event name, the prizes left and the closing time. The big number is the score that wins right now.
 
+QR codes need the game to be on the web somewhere, because a phone has to open it. On a hosted page they work at once. When the booth runs from a file, paste the web address into the host panel, or the code stays hidden.
+
 ![Host panel](docs/img/host.png)
 
 Does the dial work? `./build.sh lab` simulates 200 booth days for each kind of crowd, with 40 prizes, 6 hours and 50 plays an hour:
 
 | Crowd | Prizes given with the dial (5th to 95th percentile) | Prizes a fixed score would have cost |
 |---|---|---|
-| Mostly first-timers | 40 (39 to 40) | 10 (5 to 17) |
-| Mixed | 40 (40 to 40) | 36 (27 to 46) |
-| Mostly experienced | 40 (40 to 40) | 97 (83 to 109) |
+| Mostly first-timers | 40 (39 to 40) | 9 (5 to 15) |
+| Mixed | 40 (39 to 40) | 36 (28 to 45) |
+| Mostly experienced | 40 (40 to 40) | 99 (84 to 114) |
 
 These crowds are simulated players, not real visitors. The game uses them only as a starting guess, and real scores outweigh them after about 20 plays.
 
@@ -73,8 +77,8 @@ flowchart LR
   Q --> W
   M --> L[lab: simulated crowds]
   P --> L
-  M --> T[21 engine tests]
-  W --> E[7 browser tests with real taps]
+  M --> T[25 engine tests]
+  W --> E[8 browser tests with real taps]
 ```
 
 The same rules run in the browser, in the tests and in the simulator. A match is a pure function of its seed, which is how a QR code can replay it.

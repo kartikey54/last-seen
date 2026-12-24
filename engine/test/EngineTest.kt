@@ -67,11 +67,18 @@ class ReadTest {
     }
 
     @Test
-    fun theOpenerIsAStraightLineAndRotateSettlesAfterItsFootsteps() {
+    fun noRunnerTurnsAfterTheLastThingYouSawOrHeard() {
+        for (seed in seeds) for (read in ReadFactory.match(seed)) read.routes.forEachIndexed { i, route ->
+            val last = read.noises[i].lastOrNull()?.time ?: read.kind.watch
+            assertEquals(0, route.turnsBetween(last, read.kind.total), "seed $seed ${read.kind}")
+        }
+    }
+
+    @Test
+    fun rotateAlwaysTurnsInTheDark() {
         for (seed in seeds) {
-            val (opener, rotate) = ReadFactory.match(seed)
-            assertEquals(0, opener.routes[0].turnsBetween(opener.kind.watch, opener.kind.total))
-            assertEquals(0, rotate.routes[0].turnsBetween(rotate.noises[0].last().time, rotate.kind.total))
+            val rotate = ReadFactory.match(seed)[1]
+            assertTrue(rotate.routes[0].turnsBetween(rotate.kind.watch, rotate.kind.total) >= 1, "seed $seed")
         }
     }
 
@@ -148,13 +155,13 @@ class MatchTest {
     @Test
     fun callsOnlyCountInTheDark() {
         val match = Match(2)
-        assertFalse(match.press(0, Vec(3.0, 3.0)))
+        assertEquals(Match.NOTHING, match.press(0, Vec(3.0, 3.0)))
         match.runTo(Phase.WATCH)
-        assertFalse(match.press(0, Vec(3.0, 3.0)))
+        assertEquals(Match.NOTHING, match.press(0, Vec(3.0, 3.0)))
         match.runTo(Phase.DARK)
-        assertTrue(match.press(0, Vec(3.0, 3.0)))
+        assertEquals(0, match.press(0, Vec(3.0, 3.0)))
         match.runTo(Phase.REVEAL)
-        assertFalse(match.press(0, Vec(9.0, 9.0)))
+        assertEquals(Match.NOTHING, match.press(0, Vec(9.0, 9.0)))
         assertEquals(Vec(3.0, 3.0), match.seats[0].results[0].calls[0].call?.spot)
     }
 
@@ -163,12 +170,34 @@ class MatchTest {
         val match = Match(2)
         match.runTo(Phase.DARK)
         match.press(0, Vec(3.0, 3.0))
-        match.release(0)
         val early = match.seats[0].calls[0].nerve
         match.advance(1.0)
         match.press(0, Vec(9.0, 9.0))
         assertEquals(1, match.seats[0].calls.size)
         assertTrue(match.seats[0].calls[0].nerve < early)
+    }
+
+    @Test
+    fun twoFingersMoveTwoCalls() {
+        val match = Match(2)
+        while (match.read.kind != ReadKind.SPLIT || match.phase != Phase.DARK) match.advance(1 / 60.0)
+        val first = match.press(0, Vec(2.0, 2.0))
+        val second = match.press(0, Vec(10.0, 10.0))
+        match.drag(0, first, Vec(2.0, 4.0))
+        match.drag(0, second, Vec(10.0, 8.0))
+        assertEquals(listOf(Vec(2.0, 4.0), Vec(10.0, 8.0)), match.seats[0].calls.map { it.spot })
+    }
+
+    @Test
+    fun aMatchNobodyPlaysIsAbandonedAfterTwoReads() {
+        val empty = Match(2)
+        while (empty.index < 2) empty.advance(0.1)
+        assertTrue(empty.abandoned)
+        val played = Match(2)
+        played.runTo(Phase.DARK)
+        played.press(0, Vec(3.0, 3.0))
+        while (played.index < 2) played.advance(0.1)
+        assertFalse(played.abandoned)
     }
 
     @Test
@@ -209,6 +238,13 @@ class BoothTest {
         assertEquals("ZOE", back.top(1)[0].name)
         assertEquals(2, back.rankOf(5000))
         assertNull(back.beats(5000))
+    }
+
+    @Test
+    fun todayLeavesOutYesterday() {
+        val board = Board(listOf(Entry("OLD", 7000, 10.0, 1, false), Entry("NEW", 3000, 20.0, 2, false)))
+        assertEquals(listOf("NEW"), board.top(8, since = 15.0).map { it.name })
+        assertEquals(1, board.rankOf(3500, since = 15.0))
     }
 
     @Test

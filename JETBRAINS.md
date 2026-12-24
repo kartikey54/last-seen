@@ -5,10 +5,10 @@ Last Seen is written in Kotlin and built, tested, formatted and inspected with I
 | Job | What did it | Where to look |
 |---|---|---|
 | Compile to JavaScript and to the JVM | The Kotlin compiler bundled with IDEA | `build.sh` |
-| Run 21 engine tests | IDEA's bundled JUnit and runtime | `engine/test`, `./build.sh test` |
+| Run 25 engine tests | IDEA's bundled JUnit and runtime | `engine/test`, `./build.sh test` |
 | Simulate crowds | The same engine on IDEA's runtime | `lab/src`, `./build.sh lab` |
 | Keep one code style | IDEA's formatter with the project style | `.idea/codeStyles` |
-| Find mistakes | IDEA's inspections over Kotlin, CSS, HTML, JavaScript, shell and prose | `inspect.sh`, `docs/idea-inspections.txt` |
+| Find mistakes | IDEA's inspections over Kotlin, CSS, HTML, JavaScript, shell and prose | `inspect.sh`, [before](docs/idea-inspections-before.txt), [after](docs/idea-inspections.txt) |
 | Start work in one click | Shared run configurations | `.idea/runConfigurations` |
 
 ## What the inspections changed

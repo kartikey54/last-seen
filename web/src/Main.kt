@@ -7,6 +7,7 @@ import lastseen.Names
 import lastseen.Phase
 import lastseen.Qr
 import lastseen.ReadKind
+import lastseen.ReadResult
 import lastseen.Rng
 import lastseen.Score
 import lastseen.Vec
@@ -40,7 +41,7 @@ private class App {
     private var idle = 0.0
     private var target: Int? = null
     private val cursors = arrayOf<Vec?>(null, null)
-    private val pointers = mutableMapOf<Int, Int>()
+    private val pointers = mutableMapOf<Int, Pair<Int, Int>>()
     private val held = mutableSetOf<String>()
     private var padWasDown = listOf(false, false)
     private var heardSteps = 0
@@ -99,8 +100,8 @@ private class App {
         val c = challenge
         byId("dare").hidden = c == null
         if (c != null) byId("dare").textContent = "${c.name} scored ${grouped(c.score)} on five reads. Same five for you."
-        board(byId("board"), booth.board.top(8))
-        byId("board-empty").hidden = booth.board.entries.isNotEmpty()
+        board(byId("board"), booth.board.top(8, today()))
+        byId("board-empty").hidden = booth.board.top(1, today()).isNotEmpty()
         byId("storage").hidden = booth.storageWorks
     }
 
@@ -124,6 +125,7 @@ private class App {
         document.body.setAttribute("data-phase", phase.name.lowercase())
         when (phase) {
             Phase.READY -> {
+                if (match.abandoned) return attract()
                 heardSteps = 0
                 heardRings = 0
                 byId("read-number").textContent = "Read ${match.index + 1} of ${match.reads.size}, ${match.read.arena.name}"
@@ -304,17 +306,18 @@ private class App {
             val seat = views.indexOfFirst { it.contains(e.clientX, e.clientY, it.side * 0.06) }
             if (seat < 0) return@addEventListener
             cursors[seat] = null
-            if (match.press(seat, views[seat].toArena(e.clientX, e.clientY, match.read.arena))) {
-                pointers[e.pointerId] = seat
+            val held = match.press(seat, views[seat].toArena(e.clientX, e.clientY, match.read.arena))
+            if (held != Match.NOTHING) {
+                pointers[e.pointerId] = seat to held
                 canvas.setPointerCapture(e.pointerId)
                 sound.place()
             }
         })
         canvas.addEventListener("pointermove", { e ->
-            val seat = pointers[e.pointerId] ?: return@addEventListener
-            match.drag(seat, views()[seat].toArena(e.clientX, e.clientY, match.read.arena))
+            val (seat, held) = pointers[e.pointerId] ?: return@addEventListener
+            match.drag(seat, held, views()[seat].toArena(e.clientX, e.clientY, match.read.arena))
         })
-        val up = { e: Event -> pointers.remove(e.pointerId)?.let { match.release(it) }; Unit }
+        val up = { e: Event -> pointers.remove(e.pointerId); Unit }
         canvas.addEventListener("pointerup", up)
         canvas.addEventListener("pointercancel", up)
         document.addEventListener("pointerdown", { idle = 0.0 })
@@ -355,8 +358,7 @@ private class App {
 
     private fun commit(seat: Int) {
         val at = cursors[seat] ?: Vec(6.5, 6.5).also { cursors[seat] = it }
-        if (match.press(seat, at)) {
-            match.release(seat)
+        if (match.press(seat, at) != Match.NOTHING) {
             sound.place()
         }
     }
@@ -413,7 +415,6 @@ private class Demo(private val match: Match) {
         if (calls.size < match.read.kind.runners && match.darkLeft < due) {
             val answer = match.read.answers()[calls.size]
             match.press(0, answer + Vec(rng.gaussian() * 0.55, rng.gaussian() * 0.55))
-            match.release(0)
         }
     }
 }
@@ -464,10 +465,7 @@ private class ResultScreen(private val booth: Booth) {
             val bar = span("bar", "")
             bar.style.setProperty("--fill", "${min(1.0, r.points / (1250.0 * r.kind.weight))}")
             row.append(bar)
-            row.append(
-                span(
-                    "miss",
-                    r.best?.let { if (it <= Score.DEAD_ON) "Dead on" else "${oneDecimal(it)} steps off" } ?: "No call"))
+            row.append(span("miss", distance(r)))
             row.append(span("points", grouped(r.points)))
             list.append(row)
         }
@@ -475,10 +473,21 @@ private class ResultScreen(private val booth: Booth) {
         byId("again").focus()
     }
 
+    /** The average over every call, so one lucky call cannot hide two bad ones. */
+    private fun distance(read: ReadResult): String {
+        val misses = read.calls.mapNotNull { it.miss }
+        return when {
+            misses.isEmpty() -> "No call"
+            misses.size < read.calls.size -> "${read.calls.size - misses.size} not called"
+            read.calls.all { it.deadOn } -> "Dead on"
+            else -> "${oneDecimal(misses.average())} steps off"
+        }
+    }
+
     private fun rank(total: Int): String {
-        val place = booth.board.rankOf(total)
-        val beats = booth.board.beats(total)
-        return if (place <= 8) "Number $place today" else if (beats != null) "Better than $beats% of players" else "Number $place today"
+        val place = booth.board.rankOf(total, today())
+        val beats = booth.board.beats(total, today())
+        return if (place <= 8) "Number $place today" else if (beats != null) "Better than $beats% of players today" else "Number $place today"
     }
 
     /** Letters may be typed as well as tapped. Returns true when the key was used. */

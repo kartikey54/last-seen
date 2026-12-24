@@ -211,5 +211,10 @@ body[data-seats="2"][data-phase="dark"] #cue { background: var(--paper); }
   #ui > .card { grid-row: 1 / -1; }
   .result { grid-template-columns: 1fr; max-height: 100%; overflow: auto; touch-action: pan-y; }
   #host .columns { grid-template-columns: 1fr; gap: 1em; }
-  #duel { display: none; }
+  body[data-screen="play"][data-seats="2"] #ui { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto; }
+  body[data-screen="play"][data-seats="2"] #slot-a { grid-area: 2 / 1; }
+  body[data-screen="play"][data-seats="2"] #slot-b { grid-area: 3 / 1; }
+  body[data-seats="2"] .play.lead { grid-area: 1 / 1; }
+  body[data-seats="2"] #cue { grid-column: 1; grid-row: 4 !important; }
+  .duel-score.b { grid-area: 1 / 1; }
 }
