@@ -4,7 +4,7 @@ Watch the runner. The lights go out. Tap where they will be when the lights come
 
 ![Title screen: the arena in the dark, a prize score and today's board](docs/img/title.png)
 
-Last Seen is a 52-second game for an esports booth. It takes one finger and no instructions, and it is about the skill fans admire most from the crowd: knowing where someone is when you cannot see them.
+Last Seen is a 52-second game for an esports booth. It takes one finger, you learn it by watching, and it is about the skill fans admire most from the crowd: knowing where someone is when you cannot see them.
 
 **Play it now:** download this repository and open `dist/index.html`. There is nothing to install and it needs no network.
 
@@ -43,21 +43,24 @@ Touch, mouse, keyboard and gamepad all work. On a keyboard, arrows move and Spac
 
 ## For the host
 
-Hold the event name for a second and a half, or press **H**. Set the event name, the prizes left and the closing time. The big number is the score that wins right now.
+Hold the event name for a second and a half, or press **H**. A host code keeps visitors out. Set the event name, the prizes left and the closing time. The big number is the score that wins right now.
 
 QR codes need the game to be on the web somewhere, because a phone has to open it. On a hosted page they work at once. When the booth runs from a file, paste the web address into the host panel, or the code stays hidden.
 
 ![Host panel](docs/img/host.png)
 
-Does the dial work? `./build.sh lab` simulates 200 booth days for each kind of crowd, with 40 prizes, 6 hours and 50 plays an hour:
+Does the dial work? `./build.sh lab` simulates 200 booth days per row, with 40 prizes and 6 hours. The dial is told neither how good the crowd is nor how fast people arrive. It has to find out, as it would at an event.
 
-| Crowd | Prizes given with the dial (5th to 95th percentile) | Prizes a fixed score would have cost |
-|---|---|---|
-| Mostly first-timers | 40 (39 to 40) | 9 (5 to 15) |
-| Mixed | 40 (39 to 40) | 36 (28 to 45) |
-| Mostly experienced | 40 (40 to 40) | 99 (84 to 114) |
+| Crowd | Plays an hour | Prizes given with the dial (5th to 95th percentile) | Winners at a fixed score |
+|---|---|---|---|
+| Mostly first-timers | 25 | 40 (38 to 40) | 6 (2 to 10) |
+| Mostly first-timers | 50 | 40 (39 to 40) | 11 (6 to 16) |
+| Mixed | 25 | 40 (39 to 40) | 20 (14 to 28) |
+| Mixed | 50 | 40 (39 to 40) | 41 (33 to 52) |
+| Mostly experienced | 25 | 40 (40 to 40) | 52 (41 to 61) |
+| Mostly experienced | 50 | 40 (40 to 40) | 104 (90 to 118) |
 
-These crowds are simulated players, not real visitors. The game uses them only as a starting guess, and real scores outweigh them after about 20 plays.
+In a typical simulated day the last prize goes in the final 12 minutes. The visitors here are simulated, by the same model the dial uses as its starting guess, and no real queue has played yet. The fixed score is what the dial would ask at opening time. A host who kept adjusting it by hand would do better than that column.
 
 ## How it is built
 
