@@ -6,7 +6,7 @@ Watch the runner. The lights go out. Tap where they will be when the lights come
 
 Last Seen is a 52-second game for an esports booth. It takes one finger, you learn it by watching, and it is about one skill: knowing where someone is when you cannot see them.
 
-**Play it now:** download this repository and open `dist/index.html`. There is nothing to install and it needs no network.
+**Play it now:** <https://kartikey54.github.io/last-seen/dist/>, or download this repository and open `dist/index.html`. There is nothing to install and the downloaded copy needs no network.
 
 ## Why a booth needs this
 
@@ -102,4 +102,4 @@ More: [how JetBrains tools were used](JETBRAINS.md), [method](METHODOLOGY.md).
 
 ## Credits
 
-Original names, art, sound and code. MIT licence. The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font License.
+Original names, art, sound and code. MIT licence. The narration in the demo video is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0. The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font License.
