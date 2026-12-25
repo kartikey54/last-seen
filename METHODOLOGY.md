@@ -2,7 +2,7 @@
 
 **The problem.** A booth game has to work for someone who has never played, in under a minute, in front of people, all day. It also has to work for the person running the booth.
 
-**The idea.** Fans at an event have all seen a player fire at an empty doorway a moment before somebody walks through it. That is not reflex. The player saw someone a few seconds ago and kept them moving in their head. Last Seen removes everything except that moment.
+**The idea.** Picture a player firing at an empty doorway a moment before somebody walks through it. That is not reflex. The player saw someone a few seconds ago and kept them moving in their head. Last Seen removes everything except that moment.
 
 **Rules first, screen second.** The rules are a small Kotlin engine that knows nothing about a screen. The tests, a simulator and the browser all run that same engine.
 

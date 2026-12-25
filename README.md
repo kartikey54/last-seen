@@ -4,13 +4,13 @@ Watch the runner. The lights go out. Tap where they will be when the lights come
 
 ![Title screen: the arena in the dark, a prize score and today's board](docs/img/title.png)
 
-Last Seen is a 52-second game for an esports booth. It takes one finger, you learn it by watching, and it is about the skill fans admire most from the crowd: knowing where someone is when you cannot see them.
+Last Seen is a 52-second game for an esports booth. It takes one finger, you learn it by watching, and it is about one skill: knowing where someone is when you cannot see them.
 
 **Play it now:** download this repository and open `dist/index.html`. There is nothing to install and it needs no network.
 
 ## Why a booth needs this
 
-A real match is long, and it is unkind to beginners. At a booth that means a few confident players at the machines and a crowd that only watches. Whoever runs the booth has three more problems: the queue, the prize box, and what to do when nobody is playing.
+A full match is long, and hard to step into as a beginner. A booth can end up with a few confident players at the machines and a crowd that only watches. Whoever runs the booth has three more problems: the queue, the prize box, and what to do when nobody is playing.
 
 | Problem | What the game does |
 |---|---|
